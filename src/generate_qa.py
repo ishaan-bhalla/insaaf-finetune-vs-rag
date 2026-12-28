@@ -1,0 +1,131 @@
+"""Generate grounded Q&A pairs from each handbook page, using a local Ollama model.
+
+    python src/generate_qa.py --model gpt-oss:20b --per-page 10
+    python src/generate_qa.py --pages 14,15,16        # a slice, for checking output quality
+
+Appends to data/qa_raw.jsonl and skips pages already present, so it is resumable:
+re-running after a crash costs only the pages that are missing.
+
+Every pair records the page it came from. Nothing here filters for contamination against
+the eval set - that is decontaminate.py's job, deliberately kept separate so the raw
+generation and the filtering decision can be audited independently.
+"""
+import argparse
+import json
+import pathlib
+import re
+import sys
+import time
+
+import httpx
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGES = ROOT / "data" / "pages.jsonl"
+OUT = ROOT / "data" / "qa_raw.jsonl"
+OLLAMA = "http://localhost:11434/api/chat"
+
+PROMPT = """You are building a question-answering training set from one page of "A Handbook on \
+Employee Relations and Labour Laws in India".
+
+Write {n} question-and-answer pairs that are answerable from the PAGE TEXT below and from nothing else.
+
+Rules:
+- The answer must be stated on this page. Never add outside legal knowledge, even if you know it.
+- Quote the specific figure, section number, article number or name where the page gives one.
+- Questions must stand alone. Never write "this page", "the above", "the passage" or "according to the text".
+- Vary the form: what/which/how many/how much/who/when, and a few that ask to explain a provision.
+- Answers are one or two sentences, in plain words. No preamble.
+- If the page is a table of contents, a header page or has fewer than two real facts, return fewer pairs, or none.
+
+Return ONLY a JSON object of this exact shape, with no commentary:
+{{"pairs": [{{"question": "...", "answer": "...", "evidence": "the sentence on the page that supports it"}}]}}
+
+PAGE TEXT (page {page}):
+\"\"\"
+{text}
+\"\"\"
+"""
+
+
+def ask(model: str, prompt: str, timeout: float) -> dict:
+    r = httpx.post(OLLAMA, timeout=timeout, json={
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "format": "json",
+        "options": {"temperature": 0.3, "num_ctx": 8192},
+    })
+    r.raise_for_status()
+    content = r.json()["message"]["content"]
+    # Some models wrap JSON in a fenced block or emit a reasoning preamble; take the outermost object.
+    match = re.search(r"\{.*\}", content, re.DOTALL)
+    if not match:
+        raise ValueError(f"no JSON object in reply: {content[:200]!r}")
+    return json.loads(match.group(0))
+
+
+def valid(pair: dict, page_text: str) -> bool:
+    """Keep only well-formed pairs. Length bounds catch the two common generator failures:
+    a one-word 'question', and an 'answer' that restates the whole page."""
+    q, a = pair.get("question", ""), pair.get("answer", "")
+    if not isinstance(q, str) or not isinstance(a, str):
+        return False
+    if not (15 <= len(q) <= 300 and 10 <= len(a) <= 700):
+        return False
+    if q.strip().lower().startswith(("this page", "the above", "according to")):
+        return False
+    return True
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="gpt-oss:20b")
+    ap.add_argument("--per-page", type=int, default=10)
+    ap.add_argument("--pages", help="comma-separated page numbers, for a trial slice")
+    ap.add_argument("--timeout", type=float, default=600.0)
+    ap.add_argument("--max-numeric-share", type=float, default=0.30,
+                    help="skip pages whose text is mostly numbers (the handbook's chemical table, pp. 19-24)")
+    args = ap.parse_args()
+
+    pages = [json.loads(l) for l in PAGES.open()]
+    tabular = [p for p in pages if p.get("numeric_share", 0) > args.max_numeric_share]
+    if tabular:
+        print(f"skipping {len(tabular)} table pages: {', '.join(str(p['page']) for p in tabular)}")
+        pages = [p for p in pages if p not in tabular]
+    if args.pages:
+        wanted = {int(p) for p in args.pages.split(",")}
+        pages = [p for p in pages if p["page"] in wanted]
+
+    done = set()
+    if OUT.exists():
+        done = {json.loads(l)["page"] for l in OUT.open() if l.strip()}
+    todo = [p for p in pages if p["page"] not in done]
+    print(f"{len(todo)} pages to do ({len(done)} already in {OUT.name}), model={args.model}", flush=True)
+
+    kept = failed = 0
+    with OUT.open("a") as f:
+        for p in todo:
+            prompt = PROMPT.format(n=args.per_page, page=p["page"], text=p["text"])
+            started = time.perf_counter()
+            try:
+                data = ask(args.model, prompt, args.timeout)
+            except Exception as e:
+                print(f"p{p['page']:>3}: FAILED {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+                failed += 1
+                continue
+            pairs = [q for q in data.get("pairs", []) if valid(q, p["text"])]
+            for q in pairs:
+                f.write(json.dumps({"page": p["page"], "question": q["question"].strip(),
+                                    "answer": q["answer"].strip(),
+                                    "evidence": str(q.get("evidence", "")).strip(),
+                                    "model": args.model}) + "\n")
+            f.flush()
+            kept += len(pairs)
+            raw = len(data.get("pairs", []))
+            print(f"p{p['page']:>3}: {len(pairs):>2}/{raw:<2} pairs  {time.perf_counter()-started:5.1f}s", flush=True)
+
+    print(f"\nkept {kept} pairs, {failed} pages failed -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
