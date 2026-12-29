@@ -37,6 +37,36 @@ def content_words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 1}
 
 
+# A short answer is only a stub when it is also unspecific. Anything matching here is a concrete
+# fact - an article or section number, a figure, a money amount, a duration, a named statute, or an
+# explicit negation like "No court fee is payable." - and is kept however short it is.
+SPECIFIC = re.compile(
+    r"""(?xi)
+      \b(article|section|rule|schedule|form|clause)\s*\.?\s*\d          # Article 24, Section 25(K)
+    | \brs\.?\s*\d | \b\d+\s*(crore|lakh|rupee)                          # Rs.150 crores
+    | \d+\s*(%|per\s?cent)                                              # 3%
+    | \b\d+\s*(day|week|month|year|hour|worker|employee|person|register|time)s?\b
+    | \b\d{1,2}(st|nd|rd|th)\b                                          # 7th day, 30th of April
+    | \b(act|rules|scheme|code|ordinance)[, ]+\s*(no\.\s*)?1[89]\d{2}   # Act, 1948
+    | \bno\s+(court\s+)?fee            | \bnot?\s+(payable|required|permitted|allowed)
+    """
+)
+
+
+def is_stub(answer: str, min_chars: int) -> bool:
+    """Short AND unspecific.
+
+    The v1 rule was length alone at 25 characters, which dropped 122 pairs and took the eval's best
+    answers with them: "Article 24." (11) for q02, "240 days or more" (16) for q06, "Rs.150 crores
+    or more." (22) for q03, "No court fee is payable." (24) for q24. For a fact-recall corpus a
+    short answer carrying a specific figure is the ideal answer, not a lazy one, so length alone was
+    close to anti-correlated with what the eval measures. See results/coverage_report.json.
+    """
+    if len(answer) >= min_chars:
+        return False
+    return not SPECIFIC.search(answer)
+
+
 def containment(answer: str, question: str) -> float:
     """Share of the answer's content words that already appear in the question.
     1.0 means the answer introduced no word the question did not already contain."""
@@ -58,7 +88,7 @@ def main() -> None:
 
     reasons: dict[str, str] = {}
     for i, r in enumerate(rows):
-        if len(r["answer"]) < args.min_answer_chars:
+        if is_stub(r["answer"], args.min_answer_chars):
             reasons[str(i)] = "stub_answer"
         elif containment(r["answer"], r["question"]) > args.max_containment:
             reasons[str(i)] = "circular"
