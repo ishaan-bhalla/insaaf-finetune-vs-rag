@@ -1,0 +1,45 @@
+{
+  "base_model": "models/llama3-8b-4bit",
+  "learning_rate": 1e-05,
+  "num_layers": -1,
+  "batch_size": 4,
+  "max_seq_length": 1024,
+  "seed": 2026,
+  "planned_iters": 399,
+  "stopped_at_iter": 200,
+  "stopped_early": true,
+  "stopped_reason": "Validation bottomed at iter 100 (1.436) then rose to 1.548 by 200 while train loss fell 1.407 -> 0.815: memorisation, not learning. 3 epochs is too many for 532 pairs. Evaluating the epoch-1 checkpoint (iter 133), the best saved.",
+  "val_curve": [
+    {
+      "iter": 1,
+      "val_loss": 3.195
+    },
+    {
+      "iter": 50,
+      "val_loss": 1.468
+    },
+    {
+      "iter": 100,
+      "val_loss": 1.436
+    },
+    {
+      "iter": 150,
+      "val_loss": 1.451
+    },
+    {
+      "iter": 200,
+      "val_loss": 1.548
+    }
+  ],
+  "best_val": {
+    "iter": 100,
+    "val_loss": 1.436
+  },
+  "evaluated_adapter": "adapter_epoch1/ (= adapter/0000133_adapters.safetensors)",
+  "baseline_val_before_training": 3.195,
+  "previous_run": {
+    "learning_rate": 0.0001,
+    "outcome": "diverged, val 3.195 -> 7.086 at iter 133",
+    "log": "results/diverged_run_lr1e-4/train.log"
+  }
+}

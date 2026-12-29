@@ -19,6 +19,7 @@ import time
 
 import httpx
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "data" / "pages.jsonl"
 OUT = ROOT / "data" / "qa_raw.jsonl"
@@ -91,7 +92,24 @@ def main() -> None:
     ap.add_argument("--timeout", type=float, default=600.0)
     ap.add_argument("--max-numeric-share", type=float, default=0.30,
                     help="skip pages whose text is mostly numbers (the handbook's chemical table, pp. 19-24)")
+    ap.add_argument("--out", default=str(OUT),
+                    help="output file; point v2 somewhere else to keep the v1 set intact")
+    ap.add_argument("--context", action="store_true",
+                    help="prepend the state and statutes recovered by page_context.py. Pages 76-86 are "
+                         "a state-by-state table whose state sits in a left column that is blank on "
+                         "continuation pages, so without this a page yields pairs about 'the Act' with "
+                         "no antecedent, stating one state's recommendation as general law.")
+    ap.add_argument("--scale-by-length", action="store_true",
+                    help="ask for more pairs on denser pages instead of a flat --per-page. A flat 10 "
+                         "makes the model choose which facts to cover on a dense page and it silently "
+                         "drops some; page 75 carries both the q20 and q21 facts and yielded 7 pairs.")
     args = ap.parse_args()
+    out_path = pathlib.Path(args.out)
+
+    ctx = {}
+    if args.context:
+        from page_context import build, prompt_hint
+        ctx = {p: prompt_hint(c) for p, c in build().items()}
 
     pages = [json.loads(l) for l in PAGES.open()]
     tabular = [p for p in pages if p.get("numeric_share", 0) > args.max_numeric_share]
@@ -103,15 +121,25 @@ def main() -> None:
         pages = [p for p in pages if p["page"] in wanted]
 
     done = set()
-    if OUT.exists():
-        done = {json.loads(l)["page"] for l in OUT.open() if l.strip()}
+    if out_path.exists():
+        done = {json.loads(l)["page"] for l in out_path.open() if l.strip()}
     todo = [p for p in pages if p["page"] not in done]
-    print(f"{len(todo)} pages to do ({len(done)} already in {OUT.name}), model={args.model}", flush=True)
+    print(f"{len(todo)} pages to do ({len(done)} already in {out_path.name}), model={args.model}"
+          f"{', with page context' if args.context else ''}", flush=True)
 
     kept = failed = 0
-    with OUT.open("a") as f:
+    with out_path.open("a") as f:
         for p in todo:
-            prompt = PROMPT.format(n=args.per_page, page=p["page"], text=p["text"])
+            # ~1 pair per 180 characters, between the flat default and 20. A dense page otherwise
+            # has to choose which facts to keep, and the choice is invisible downstream.
+            n = args.per_page
+            if args.scale_by_length:
+                n = max(args.per_page, min(20, len(p["text"]) // 180))
+            text = p["text"]
+            hint = ctx.get(p["page"], "")
+            if hint:
+                text = f"[CONTEXT: {hint}]\n\n{text}"
+            prompt = PROMPT.format(n=n, page=p["page"], text=text)
             started = time.perf_counter()
             try:
                 data = ask(args.model, prompt, args.timeout)
@@ -138,7 +166,7 @@ def main() -> None:
             raw = len(raw_pairs)
             print(f"p{p['page']:>3}: {len(pairs):>2}/{raw:<2} pairs  {time.perf_counter()-started:5.1f}s", flush=True)
 
-    print(f"\nkept {kept} pairs, {failed} pages failed -> {OUT.relative_to(ROOT)}")
+    print(f"\nkept {kept} pairs, {failed} pages failed -> {out_path}")
 
 
 if __name__ == "__main__":
