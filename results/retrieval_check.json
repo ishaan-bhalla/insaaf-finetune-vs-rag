@@ -1,0 +1,52 @@
+{
+  "what": "Retrieval-only check of arms C/D, run before any LLM was involved.",
+  "why": "Retrieval is deterministic, so if the index differs from the one behind the published baseline, every later number inherits that difference silently.",
+  "finding": "The same code, the same PDF and the same settings (1000/200 chunks, all-MiniLM-L6-v2, k=3) give a different score on different library versions.",
+  "measurements": [
+    {
+      "env": "Insaaf Insight venv",
+      "pypdf": "6.2.0",
+      "sentence_transformers": "5.1.2",
+      "chunks": 264,
+      "chunk_chars": 217657,
+      "chunk_sha256_16": "724eb557ed264bea",
+      "hit_at_3": "21/24"
+    },
+    {
+      "env": "this repo's venv",
+      "pypdf": "7.4.2",
+      "sentence_transformers": "6.3.0",
+      "chunks": 262,
+      "chunk_chars": 216709,
+      "chunk_sha256_16": "8156fc5845f256dc",
+      "hit_at_3": "22/24"
+    }
+  ],
+  "cause": "pypdf's text extraction changed between 6.2.0 and 7.4.2. Page 75 alone differs by 3 characters; across the handbook that is 948 characters and 2 chunks, which moves chunk boundaries and therefore what each embedding covers.",
+  "consequence": "This repo standardises on pypdf 7.4.2 and reports 22/24 as its own retrieval baseline. The Oct 2026 figure of 21/24 is not reproduced and is not claimed to be.",
+  "unresolved_misses": [
+    {
+      "id": "q20",
+      "gold_pages": [
+        75
+      ],
+      "retrieved": [
+        73,
+        81
+      ]
+    },
+    {
+      "id": "q21",
+      "gold_pages": [
+        75
+      ],
+      "retrieved": [
+        13,
+        44
+      ]
+    }
+  ],
+  "note_on_misses": "Diagnosed, not assumed. Both facts ARE in the corpus and both ARE inside retrieved-eligible chunks (#210 and #211, both page 75). Neither is missing data. Both chunks straddle a section boundary, so their embeddings are diluted: #210 opens on wage deductions and fines and closes on the title of the 1988 Exemption Act; #211 opens on that Act and closes on a numbered list of statute names, which pulls its embedding toward 'list of acts' rather than 'how many registers'. This is fixed-size chunking meeting a topic change, not a broken retriever.",
+  "why_this_matters_for_the_experiment": "q20 and q21 are the most interesting questions in the set. The fact is in the corpus but retrieval cannot surface it cleanly, which is precisely the case where a fine-tune could win. Watch these two specifically in arm B versus arm C.",
+  "search_correction": "An initial pass reported q21's evidence as absent from every chunk. That was a bug in the search, not a finding: pages.jsonl has whitespace collapsed by extract.clean() while the chunks hold raw PDF text, so a literal match failed on spacing. Recorded because the wrong version would have condemned a sound eval question."
+}

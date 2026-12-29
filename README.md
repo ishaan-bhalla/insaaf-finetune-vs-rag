@@ -53,6 +53,34 @@ Four things, each one a decision that would otherwise quietly invalidate the res
   on one runtime, on one day. Quoting the Groq number as though this harness reproduced it
   would be the easiest way to make this whole repo untrustworthy.
 
+## Reproducibility: the retrieval baseline moved on a library upgrade
+
+Before involving any LLM, the retrieval half was scored on its own. Retrieval is deterministic,
+so a difference here would silently contaminate every later number.
+
+| Environment | pypdf | Chunks | Chunk text SHA | hit@3 |
+|---|---|---|---|---|
+| Insaaf Insight venv | 6.2.0 | 264 | `724eb557ed264bea` | 21/24 |
+| This repo | 7.4.2 | 262 | `8156fc5845f256dc` | **22/24** |
+
+Same code, same PDF, same chunk size, same encoder, same k. pypdf's text extraction changed
+between those versions: 948 characters and two chunks across the handbook, three characters on
+page 75 alone. Moved chunk boundaries change what each embedding covers, and one question flips.
+
+So the dependency versions are pinned, this repo reports **22/24** as its own retrieval
+baseline, and the October 21/24 is neither reproduced nor claimed to be.
+
+**Both remaining misses were diagnosed rather than written off.** q20 and q21 both want page 75,
+and both facts are genuinely there, inside chunks #210 and #211. Each chunk straddles a section
+boundary: #210 opens on wage fines and closes on the title of the 1988 Exemption Act, #211 opens
+on that Act and closes on a numbered list of statute names. Their embeddings are diluted across
+two topics, so neither matches its question strongly. Fixed-size chunking meeting a topic change,
+not a broken retriever.
+
+That makes these two the most interesting questions in the set: **the fact is in the corpus and
+retrieval still cannot reach it**, which is exactly where a fine-tune could win. They are the
+pair to watch in arm B against arm C.
+
 ## Data quality
 
 The generator's failure modes were measured on a 3-page trial and are filtered mechanically,
