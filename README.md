@@ -92,6 +92,46 @@ not by eye (`filter_quality.py`):
 | Circular pairs | "What is the required notice for the period of work?" / "Notice of period of work should be displayed." | content-word containment of answer in question |
 | Template spam | ten variants of "Which vacancy category is excluded: X?" from one page | cosine similarity between training questions |
 
+## How many answers could the fine-tune possibly know
+
+Arm B answers closed-book, so it can only recall a fact that reached the training set. That share
+is a hard ceiling on its score, and `coverage_check.py` measures it *before* the arms are read,
+because a low arm-B number has two very different explanations and they look identical in a table:
+
+> "fine-tuning is worse than retrieval here" — a finding about the method
+> "the adapter was never taught these facts" — a finding about the dataset
+
+The eval is 24 in-scope questions plus 6 out-of-scope refusal tests (`o01`-`o06`: UK redundancy
+pay, US federal minimum wage, Indian tax slabs). The refusal six have no answer keys because the
+correct behaviour is to decline, so they are never counted as coverage misses.
+
+**Ceiling for the v1 adapter: 15 of 24.** Of the 9 facts missing from training:
+
+| Removed by | Count | Defensible? |
+|---|---|---|
+| `filter_quality.py` stub rule | 5 | **No — a bug** |
+| another quality rule | 1 | partly |
+| `decontaminate.py` | 2 | Yes |
+| never generated | 1 | — |
+
+**The stub rule was the costly mistake.** `min_answer_chars=25` dropped 122 pairs on the theory
+that short answers are lazy. On a fact-recall corpus that proxy is close to inverted — the best
+answers are short because the fact is short — so it deleted `"Article 24."` (11 chars) for q02,
+`"240 days or more"` (16) for q06, `"Rs.150 crores or more."` (22) for q03 and `"No court fee is
+payable."` (24) for q24. A filter meant to raise quality was removing the eval's own answers.
+It now tests short **and** unspecific, which recovers 52 pairs and all six facts, lifting the
+projected ceiling to 21/24.
+
+**Decontamination removing q20 and q21 is different, and is kept.** A fact that appears on exactly
+one page yields a training pair that is necessarily a near-paraphrase of the eval question asking
+it (similarity 0.855 and 0.924 here). Keeping it would be training on the test; dropping it means
+the fine-tune never learns the fact. That tension is inherent to any "generate QA from the corpus,
+then decontaminate against the eval" design, not a defect in this one — and it falls hardest on
+q20 and q21, the two questions retrieval already struggles with.
+
+Read the arm B column against the ceiling, not against 24. Measured against 24 it would largely be
+reporting the filter.
+
 ## Pipeline
 
 ```bash
@@ -101,6 +141,7 @@ python src/generate_qa.py            # -> data/qa_raw.jsonl  (local Ollama, free
 python src/filter_quality.py         # -> data/qa_filtered.jsonl  + results/quality_report.json
 python src/decontaminate.py          # -> data/qa_clean.jsonl     + results/contamination_report.json
 python src/build_dataset.py          # -> data/mlx/{train,valid}.jsonl
+python src/coverage_check.py         # -> results/coverage_report.json   (arm B's ceiling)
 python src/train_lora.py             # -> adapter/                + results/train_summary.json
 python src/eval_arms.py --all        # -> results/arms_A-B-C-D.json
 ```
