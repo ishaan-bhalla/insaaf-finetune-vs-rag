@@ -1,0 +1,32 @@
+arm  what                                 score
+A    base, closed book (control)           9/24
+B    tuned, closed book                   12/24
+C    base + RAG                           21/24
+D    tuned + RAG                          19/24
+
+arm B reachable set        : 17/24  (training coverage 15 union pretrained 9)
+arm B achieved             : 12/24  = 71% of what it could reach
+fine-tune contribution B-A : +3
+  gained : ['q04', 'q07', 'q13', 'q16', 'q18']
+  LOST   : ['q12', 'q23']   <- base knew these, the adapter broke them
+
+RAG: fine-tune contribution D-C : -2
+  gained : []
+  LOST   : ['q05', 'q12']
+
+retrieval vs fine-tune (C-B)    : +9
+  only RAG solves      : ['q03', 'q08', 'q10', 'q12', 'q14', 'q15', 'q19', 'q23', 'q24']
+  only fine-tune solves: []
+  neither solves       : ['q09', 'q20', 'q21']
+
+out-of-scope refusals (correct = declined to answer):
+  arm A: 3/6
+  arm B: 0/6  <- answers every out-of-scope question
+  arm C: 5/6
+  arm D: 0/6  <- answers every out-of-scope question
+  Every training pair maps a question to a confident answer and none teaches declining,
+  so the adapter learns an unconditional answer reflex and overwrites the base model's
+  'I could not find that in the handbook'. For a legal assistant that is worse than the
+  few facts it gains.
+q20: correct in no arm   (fact removed from training by decontamination)
+q21: correct in no arm   (fact removed from training by decontamination)

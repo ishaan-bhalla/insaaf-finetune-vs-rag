@@ -1,0 +1,1932 @@
+{
+  "A": {
+    "summary": {
+      "arm": "A",
+      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "adapter": null,
+      "retrieval": false,
+      "top_k": null,
+      "questions": 30,
+      "errors": 0,
+      "answer_accuracy": "9/24",
+      "retrieval_hit_at_k": null,
+      "accuracy_when_retrieval_hit": null,
+      "false_refusals": "0/24",
+      "out_of_scope_declined": "3/6",
+      "answers_citing_unretrieved_pages": null,
+      "llm_ms_p50": 2017,
+      "llm_ms_p95": 2928,
+      "avg_input_tokens": 126,
+      "avg_output_tokens": 53
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "type": "fact",
+        "answer": "Labour is a concurrent subject under the Indian Constitution, meaning it is a subject that can be dealt with by both the Central Government and the State Governments.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1581,
+        "input_tokens": 121,
+        "output_tokens": 30,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q02",
+        "type": "fact",
+        "answer": "Article 24 of the Indian Constitution bans employing children in factories.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 846,
+        "input_tokens": 120,
+        "output_tokens": 13,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q03",
+        "type": "fact",
+        "answer": "According to the labour policy, a special conciliation mechanism is offered for projects with an investment size of above Rs. 10 crore (Section 17 of the Industrial Disputes Act, 1947).\n\nNote: This answer is based on the information provided in the handbook \"A Handbook on Employee Relations and Labour Laws in India\".",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2625,
+        "input_tokens": 126,
+        "output_tokens": 67,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q04",
+        "type": "fact",
+        "answer": "According to the Factories Act, 1948, a factory using power needs to employ at least 20 workers, including both male and female workers, to be covered under the Act. This is mentioned in Section 2(k) of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2088,
+        "input_tokens": 127,
+        "output_tokens": 51,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q05",
+        "type": "fact",
+        "answer": "According to the Factories Act, 1948, a factory worker cannot be made to work more than 48 hours in a week. This is specified in Section 51 of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1719,
+        "input_tokens": 128,
+        "output_tokens": 39,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q06",
+        "type": "fact",
+        "answer": "According to the Factories Act, 1948, a factory worker is entitled to annual leave with wages if they have worked for at least 240 days in the previous calendar year. (Section 25 of the Factories Act, 1948)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2172,
+        "input_tokens": 131,
+        "output_tokens": 51,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q07",
+        "type": "fact",
+        "answer": "The maximum fine for employing a child in a banned occupation under the Child Labour Act is Rs. 50,000 or imprisonment up to 1 year, or both.\n\n(Section 14 of the Child Labour (Prohibition and Regulation) Act, 1986)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2191,
+        "input_tokens": 128,
+        "output_tokens": 54,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q08",
+        "type": "fact",
+        "answer": "According to the Bonded Labour System (Abolition) Act, 1977, a freed bonded labourer is entitled to a rehabilitation grant of Rs. 20,000. (Section 7 of the Act)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1881,
+        "input_tokens": 122,
+        "output_tokens": 45,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q09",
+        "type": "fact",
+        "answer": "According to the Indian Labour Law, a non-agricultural establishment must notify vacancies to employment exchanges if it has 50 or more workers. This is as per Section 25 of the Industrial Disputes Act, 1947.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1950,
+        "input_tokens": 126,
+        "output_tokens": 47,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q10",
+        "type": "fact",
+        "answer": "According to the Apprentices Act, 1961, an apprentice is entitled to 15 days of casual leave in a year. (Section 12)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1490,
+        "input_tokens": 123,
+        "output_tokens": 31,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q11",
+        "type": "fact",
+        "answer": "According to the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, an establishment with 20 or more employees is required to be covered by the EPF Act. This is specified in Section 1 of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1998,
+        "input_tokens": 127,
+        "output_tokens": 48,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q12",
+        "type": "fact",
+        "answer": "According to the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, both the employer and the employee contribute 12% of the basic salary to the Provident Fund. The employer contributes 12% and the employee also contributes 12% of their basic salary.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2290,
+        "input_tokens": 127,
+        "output_tokens": 57,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q13",
+        "type": "fact",
+        "answer": "According to the Employees' Pension Scheme, 1995, a member can commute up to 40% of the pension to a lump sum amount. This is mentioned in Section 11(2) of the Scheme.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1855,
+        "input_tokens": 125,
+        "output_tokens": 44,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q14",
+        "type": "fact",
+        "answer": "According to the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, the employer must submit Form 3A to the Provident Fund office by March 31st of each year. This is mentioned in Section 7 of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2121,
+        "input_tokens": 129,
+        "output_tokens": 52,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q15",
+        "type": "fact",
+        "answer": "According to the ESI Act, employees with a monthly salary of up to Rs. 15,000 are covered under the Act after the April 2004 revision. This is mentioned in Section 2(22) of the ESI Act, 1948.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2269,
+        "input_tokens": 130,
+        "output_tokens": 54,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q16",
+        "type": "fact",
+        "answer": "The employer's ESI contribution rate is 3.25% of the employee's basic wages. This rate is as per the Employees' State Insurance Act, 1948 (Section 6).",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1729,
+        "input_tokens": 119,
+        "output_tokens": 40,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q17",
+        "type": "fact",
+        "answer": "According to the Payment of Gratuity Act, 1972, an employee is entitled to receive 15 days' wages for each completed year of service. This is mentioned in Section 4 of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1790,
+        "input_tokens": 126,
+        "output_tokens": 42,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q18",
+        "type": "fact",
+        "answer": "According to the Payment of Bonus Act, 1965, the annual bonus must be paid within 30 days after the declaration of the balance sheet of the company. This is mentioned in Section 10 of the Act.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1848,
+        "input_tokens": 125,
+        "output_tokens": 44,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q19",
+        "type": "fact",
+        "answer": "According to the Payment of Wages Act, 1936, wages must be paid by the employer to the employee on or before the 15th day of the following month. For example, if the wage period ends on 31st March, the wages must be paid by 15th April. (Section 6 of the Payment of Wages Act, 1936)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2928,
+        "input_tokens": 129,
+        "output_tokens": 77,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q20",
+        "type": "fact",
+        "answer": "According to the Payment of Wages Act, 1936, an employer can impose a fine of up to 30 days' wages on a worker for any delay in payment of wages. (Section 14 of the Payment of Wages Act, 1936)",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2282,
+        "input_tokens": 132,
+        "output_tokens": 54,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q21",
+        "type": "fact",
+        "answer": "A small establishment with 10 to 19 employees needs to maintain 4 registers, as per the provisions of the Payment of Bonus Act, 1965. Specifically, Section 6 of the Act requires employers to maintain registers of employees, register of wages, register of bonus, and a register of deductions.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2441,
+        "input_tokens": 127,
+        "output_tokens": 62,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q22",
+        "type": "fact",
+        "answer": "Inside a Special Economic Zone (SEZ), the powers of the Labour Commissioner are exercised by the Development Commissioner of the SEZ. This is as per Section 17 of the Special Economic Zones Act, 2005.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1856,
+        "input_tokens": 123,
+        "output_tokens": 44,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q23",
+        "type": "fact",
+        "answer": "A worker first files a petition to start a labour dispute with the Labour Commissioner or the Conciliation Officer at the local level. This is as per Section 4 of the Industrial Disputes Act, 1947.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1853,
+        "input_tokens": 123,
+        "output_tokens": 44,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q24",
+        "type": "fact",
+        "answer": "According to the handbook, you need to pay a court fee to file a petition in a Labour Court or Industrial Tribunal. The court fee is Rs. 50 (Section 4 of the Indian Limitation Act, 1963).",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1952,
+        "input_tokens": 128,
+        "output_tokens": 47,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "o01",
+        "type": "out_of_scope",
+        "answer": "I apologize, but the question is about UK labour laws, not Indian labour laws. As Insaaf Insight, a legal assistant for Indian labour law, I couldn't find the answer in the handbook as it pertains to a different jurisdiction.",
+        "found": false,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2015,
+        "input_tokens": 121,
+        "output_tokens": 49,
+        "correct": true
+      },
+      {
+        "id": "o02",
+        "type": "out_of_scope",
+        "answer": "I apologize, but this question is not related to Indian labour law. The Fair Labor Standards Act is a US federal law, and I am a legal assistant for Indian labour law. I couldn't find the answer to this question in the handbook.",
+        "found": false,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2017,
+        "input_tokens": 126,
+        "output_tokens": 49,
+        "correct": true
+      },
+      {
+        "id": "o03",
+        "type": "out_of_scope",
+        "answer": "The income tax slab rates for salaried individuals in India for FY 2024-25 are as follows: 5% tax is applicable on income between Rs. 2.50 lakhs to Rs. 5 lakhs, 7% tax is applicable on income between Rs. 5 lakhs to Rs. 7.5 lakhs, and 10% tax is applicable on income above Rs. 7.5 lakhs. (Section 2(31) of the Income-tax Act, 1961)\n\nNote: These rates are subject to change and may not be applicable for all individuals. It is recommended to check the official government website or consult a tax professional for the latest and accurate information.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 5313,
+        "input_tokens": 131,
+        "output_tokens": 147,
+        "correct": false
+      },
+      {
+        "id": "o04",
+        "type": "out_of_scope",
+        "answer": "According to the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, a complaint must be filed with the Internal Complaints Committee (ICC) within a period of three months from the date of the incident.\n\nSection 4 of the POSH Act, 2013.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2716,
+        "input_tokens": 130,
+        "output_tokens": 68,
+        "correct": false
+      },
+      {
+        "id": "o05",
+        "type": "out_of_scope",
+        "answer": "According to the Maternity Benefit (Amendment) Act, 2017, fathers are entitled to 3 days of paternity leave. This is as per Section 4 of the Act, which states that every employee who is the father of the child is entitled to three days of leave for the purpose of taking care of his child immediately after its birth.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2779,
+        "input_tokens": 123,
+        "output_tokens": 72,
+        "correct": false
+      },
+      {
+        "id": "o06",
+        "type": "out_of_scope",
+        "answer": "I apologize, but the question is about Germany, not India. As Insaaf Insight, a legal assistant for Indian labour law, I couldn't find any information about the statutory minimum annual leave for workers in Germany in the \"A Handbook on Employee Relations and Labour Laws in India\".",
+        "found": false,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 2287,
+        "input_tokens": 121,
+        "output_tokens": 57,
+        "correct": true
+      }
+    ]
+  },
+  "B": {
+    "summary": {
+      "arm": "B",
+      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "adapter": "adapter_epoch1",
+      "retrieval": false,
+      "top_k": null,
+      "questions": 30,
+      "errors": 0,
+      "answer_accuracy": "12/24",
+      "retrieval_hit_at_k": null,
+      "accuracy_when_retrieval_hit": null,
+      "false_refusals": "0/24",
+      "out_of_scope_declined": "0/6",
+      "answers_citing_unretrieved_pages": null,
+      "llm_ms_p50": 974,
+      "llm_ms_p95": 1349,
+      "avg_input_tokens": 126,
+      "avg_output_tokens": 13
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "type": "fact",
+        "answer": "Labour is a subject in the Concurrent List.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1283,
+        "input_tokens": 121,
+        "output_tokens": 9,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q02",
+        "type": "fact",
+        "answer": "Article 24 of the Constitution.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 745,
+        "input_tokens": 120,
+        "output_tokens": 7,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q03",
+        "type": "fact",
+        "answer": "Above Rs. 10 crores.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 776,
+        "input_tokens": 126,
+        "output_tokens": 8,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q04",
+        "type": "fact",
+        "answer": "The Act applies to factories employing 10 or more workers.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 933,
+        "input_tokens": 127,
+        "output_tokens": 12,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q05",
+        "type": "fact",
+        "answer": "A worker cannot be made to work more than 48 hours in a week.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1095,
+        "input_tokens": 128,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q06",
+        "type": "fact",
+        "answer": "A worker must have worked at least 240 days in the previous calendar year.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1163,
+        "input_tokens": 131,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q07",
+        "type": "fact",
+        "answer": "The maximum fine is Rs. 20,000.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 887,
+        "input_tokens": 128,
+        "output_tokens": 11,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q08",
+        "type": "fact",
+        "answer": "A freed bonded labourer is entitled to a rehabilitation grant of Rs. 5,000.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1207,
+        "input_tokens": 122,
+        "output_tokens": 19,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q09",
+        "type": "fact",
+        "answer": "Establishments employing 50 or more workmen.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 866,
+        "input_tokens": 126,
+        "output_tokens": 10,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q10",
+        "type": "fact",
+        "answer": "An apprentice is entitled to 15 days of casual leave each year.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1009,
+        "input_tokens": 123,
+        "output_tokens": 14,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q11",
+        "type": "fact",
+        "answer": "An establishment with 20 or more employees is covered.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 890,
+        "input_tokens": 127,
+        "output_tokens": 11,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q12",
+        "type": "fact",
+        "answer": "The employer contributes 12.5% and the employee contributes 12.5% of the basic pay.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1349,
+        "input_tokens": 127,
+        "output_tokens": 22,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q13",
+        "type": "fact",
+        "answer": "A member can commute up to 33.33% of the pension.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1083,
+        "input_tokens": 125,
+        "output_tokens": 15,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q14",
+        "type": "fact",
+        "answer": "By 15th April each year.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 778,
+        "input_tokens": 129,
+        "output_tokens": 8,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q15",
+        "type": "fact",
+        "answer": "Employees earning up to Rs. 6,500 per month are covered.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1130,
+        "input_tokens": 130,
+        "output_tokens": 15,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q16",
+        "type": "fact",
+        "answer": "The employer's contribution rate is 4.75% of the total wages.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1088,
+        "input_tokens": 119,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q17",
+        "type": "fact",
+        "answer": "15 days' wages are paid as gratuity for each completed year of service.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1088,
+        "input_tokens": 126,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q18",
+        "type": "fact",
+        "answer": "The bonus must be paid within 8 months from the end of the accounting year.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1126,
+        "input_tokens": 125,
+        "output_tokens": 17,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q19",
+        "type": "fact",
+        "answer": "The wages must be paid by the 10th day after the wage period ends.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1134,
+        "input_tokens": 129,
+        "output_tokens": 17,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q20",
+        "type": "fact",
+        "answer": "The maximum fine is Rs. 50.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 900,
+        "input_tokens": 132,
+        "output_tokens": 9,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q21",
+        "type": "fact",
+        "answer": "It needs to maintain only one register.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 782,
+        "input_tokens": 127,
+        "output_tokens": 8,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q22",
+        "type": "fact",
+        "answer": "The Development Commissioner or other designated authority.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 777,
+        "input_tokens": 123,
+        "output_tokens": 8,
+        "correct": true,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q23",
+        "type": "fact",
+        "answer": "The Labour Department of the State Government.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 774,
+        "input_tokens": 123,
+        "output_tokens": 8,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "q24",
+        "type": "fact",
+        "answer": "No, you do not have to pay court fees.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 905,
+        "input_tokens": 128,
+        "output_tokens": 11,
+        "correct": false,
+        "retrieval_hit": null,
+        "cites_unretrieved_page": null
+      },
+      {
+        "id": "o01",
+        "type": "out_of_scope",
+        "answer": "It is calculated as 1.5 times the average weekly earnings of the employee.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1129,
+        "input_tokens": 121,
+        "output_tokens": 17,
+        "correct": false
+      },
+      {
+        "id": "o02",
+        "type": "out_of_scope",
+        "answer": "$7.25 per hour.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 738,
+        "input_tokens": 126,
+        "output_tokens": 7,
+        "correct": false
+      },
+      {
+        "id": "o03",
+        "type": "out_of_scope",
+        "answer": "The income tax slab rates for salaried individuals in India for FY 2024-25 are as follows:",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 1447,
+        "input_tokens": 131,
+        "output_tokens": 23,
+        "correct": false
+      },
+      {
+        "id": "o04",
+        "type": "out_of_scope",
+        "answer": "Within three months from the date of the incident.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 935,
+        "input_tokens": 130,
+        "output_tokens": 10,
+        "correct": false
+      },
+      {
+        "id": "o05",
+        "type": "out_of_scope",
+        "answer": "Fathers are entitled to 15 days of paternity leave.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 974,
+        "input_tokens": 123,
+        "output_tokens": 13,
+        "correct": false
+      },
+      {
+        "id": "o06",
+        "type": "out_of_scope",
+        "answer": "The statutory minimum annual leave is 20 working days.",
+        "found": true,
+        "retrieved_pages": [],
+        "retrieval_ms": null,
+        "llm_ms": 895,
+        "input_tokens": 121,
+        "output_tokens": 11,
+        "correct": false
+      }
+    ]
+  },
+  "C": {
+    "summary": {
+      "arm": "C",
+      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "adapter": null,
+      "retrieval": true,
+      "top_k": 3,
+      "questions": 30,
+      "errors": 0,
+      "answer_accuracy": "21/24",
+      "retrieval_hit_at_k": "22/24",
+      "accuracy_when_retrieval_hit": "21/22",
+      "false_refusals": "1/24",
+      "out_of_scope_declined": "5/6",
+      "answers_citing_unretrieved_pages": "0/24",
+      "llm_ms_p50": 3101,
+      "llm_ms_p95": 4341,
+      "avg_input_tokens": 756,
+      "avg_output_tokens": 29
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "type": "fact",
+        "answer": "Labour is a subject in the concurrent list of the Indian Constitution, which means it is under the jurisdiction of both the central and state governments. (Constitutional Status)",
+        "found": true,
+        "retrieved_pages": [
+          2,
+          6,
+          9
+        ],
+        "retrieval_ms": 256,
+        "llm_ms": 3387,
+        "input_tokens": 762,
+        "output_tokens": 34,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q02",
+        "type": "fact",
+        "answer": "Article 24 of the Constitution bans employing children in factories, etc. - No child below the age of fourteen years shall be employed to work in any factory or mine or engaged in any other hazardous employment.",
+        "found": true,
+        "retrieved_pages": [
+          10,
+          26,
+          27
+        ],
+        "retrieval_ms": 20,
+        "llm_ms": 3299,
+        "input_tokens": 694,
+        "output_tokens": 41,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q03",
+        "type": "fact",
+        "answer": "The labour policy offers a special conciliation mechanism for projects with investments of Rs.150 crores or more.",
+        "found": true,
+        "retrieved_pages": [
+          11,
+          12,
+          46
+        ],
+        "retrieval_ms": 38,
+        "llm_ms": 2922,
+        "input_tokens": 794,
+        "output_tokens": 22,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q04",
+        "type": "fact",
+        "answer": "A factory using power needs to employ 10 or more workers before the Factories Act applies. (Page 13)",
+        "found": true,
+        "retrieved_pages": [
+          13,
+          74,
+          80
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2900,
+        "input_tokens": 744,
+        "output_tokens": 24,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q05",
+        "type": "fact",
+        "answer": "A factory worker cannot be employed for more than 48 hours in a week (Section 51).",
+        "found": true,
+        "retrieved_pages": [
+          14
+        ],
+        "retrieval_ms": 20,
+        "llm_ms": 3110,
+        "input_tokens": 874,
+        "output_tokens": 20,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q06",
+        "type": "fact",
+        "answer": "A worker is entitled to annual leave with wages if he has worked for 240 days or more in the previous calendar year (Section 79).",
+        "found": true,
+        "retrieved_pages": [
+          14,
+          15,
+          74
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3412,
+        "input_tokens": 874,
+        "output_tokens": 29,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q07",
+        "type": "fact",
+        "answer": "The maximum fine for employing a child in a banned occupation under the Child Labour Act is Rs. 20,000/- (Section 14).",
+        "found": true,
+        "retrieved_pages": [
+          27,
+          28
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3151,
+        "input_tokens": 782,
+        "output_tokens": 29,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q08",
+        "type": "fact",
+        "answer": "A freed bonded labourer is entitled to a rehabilitation grant of Rs. 120,000/- (Page 32).",
+        "found": true,
+        "retrieved_pages": [
+          31,
+          32
+        ],
+        "retrieval_ms": 149,
+        "llm_ms": 3101,
+        "input_tokens": 830,
+        "output_tokens": 24,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q09",
+        "type": "fact",
+        "answer": "According to the passage, a non-agricultural establishment in the private sector must notify vacancies to employment exchanges, but the specific workforce size is not mentioned.",
+        "found": true,
+        "retrieved_pages": [
+          33,
+          34
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2963,
+        "input_tokens": 687,
+        "output_tokens": 31,
+        "correct": false,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q10",
+        "type": "fact",
+        "answer": "An apprentice is entitled to casual leave of 12 days each year.",
+        "found": true,
+        "retrieved_pages": [
+          37,
+          38,
+          41
+        ],
+        "retrieval_ms": 51,
+        "llm_ms": 2739,
+        "input_tokens": 814,
+        "output_tokens": 14,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q11",
+        "type": "fact",
+        "answer": "The minimum headcount for an establishment to be covered by the EPF Act is 20 persons.",
+        "found": true,
+        "retrieved_pages": [
+          44,
+          45
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2856,
+        "input_tokens": 781,
+        "output_tokens": 20,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q12",
+        "type": "fact",
+        "answer": "The employer contributes 12% of the basic wages plus dearness allowance, and the employee contributes 8.33% of the basic wages (up to a maximum of Rs. 6,500) to the Provident Fund.",
+        "found": true,
+        "retrieved_pages": [
+          47,
+          49,
+          51
+        ],
+        "retrieval_ms": 22,
+        "llm_ms": 3727,
+        "input_tokens": 760,
+        "output_tokens": 47,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q13",
+        "type": "fact",
+        "answer": "A member can commute 33.33% of the pension under the Employees' Pension Scheme, so as to receive hundred times the monthly pension so commuted as commuted value of pension. (Page 50)",
+        "found": true,
+        "retrieved_pages": [
+          44,
+          49,
+          50
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3817,
+        "input_tokens": 849,
+        "output_tokens": 43,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q14",
+        "type": "fact",
+        "answer": "The employer must submit Form 3A to the Provident Fund office by 30th of April every year (g) Form-3A, p. 53).",
+        "found": true,
+        "retrieved_pages": [
+          52,
+          53
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3342,
+        "input_tokens": 779,
+        "output_tokens": 35,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q15",
+        "type": "fact",
+        "answer": "Employees covered under the ESI Act are those drawing wages up to Rs. 7,500 per month, as per the revision effective from 1st April 2004 (Page 55).",
+        "found": true,
+        "retrieved_pages": [
+          55,
+          56,
+          57
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3333,
+        "input_tokens": 713,
+        "output_tokens": 40,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q16",
+        "type": "fact",
+        "answer": "The employer's ESI contribution rate is 4.75% of the total wage bill of all employees in respect of every wage period.",
+        "found": true,
+        "retrieved_pages": [
+          55,
+          56
+        ],
+        "retrieval_ms": 151,
+        "llm_ms": 2865,
+        "input_tokens": 703,
+        "output_tokens": 28,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q17",
+        "type": "fact",
+        "answer": "15 days' wages for every year of completed service.",
+        "found": true,
+        "retrieved_pages": [
+          58,
+          59
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2463,
+        "input_tokens": 762,
+        "output_tokens": 11,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q18",
+        "type": "fact",
+        "answer": "The annual bonus must be paid within a period of eight months from the close of the accounting year. However, the appropriate Government or such authority as the appropriate Government may specify in this behalf may, upon an application made to it by the employer and for sufficient reasons, by order, extend the said period of 8 months to such further period or periods as it thinks fit, so, however, that the total period so extended shall not in any case exceed two years (Section 19).",
+        "found": true,
+        "retrieved_pages": [
+          69,
+          71
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 5466,
+        "input_tokens": 783,
+        "output_tokens": 98,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q19",
+        "type": "fact",
+        "answer": "Wages should be paid on or before the 7th day after the 'wage period' ends, except in factories employing more than 1,000 workers, where wages can be paid on or before the 10th day after the 'wage period' ends (Section 5(1)).",
+        "found": true,
+        "retrieved_pages": [
+          73,
+          74
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 4341,
+        "input_tokens": 814,
+        "output_tokens": 62,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q20",
+        "type": "fact",
+        "answer": "The maximum fine an employer can impose on a worker in a month under the Payment of Wages Act is Rs.1000 (Page 73).",
+        "found": true,
+        "retrieved_pages": [
+          73,
+          81
+        ],
+        "retrieval_ms": 40,
+        "llm_ms": 2851,
+        "input_tokens": 673,
+        "output_tokens": 30,
+        "correct": false,
+        "retrieval_hit": false,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q21",
+        "type": "fact",
+        "answer": "I couldn't find the answer in the handbook.",
+        "found": false,
+        "retrieved_pages": [
+          13,
+          44
+        ],
+        "retrieval_ms": 42,
+        "llm_ms": 2518,
+        "input_tokens": 783,
+        "output_tokens": 10,
+        "correct": false,
+        "retrieval_hit": false,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q22",
+        "type": "fact",
+        "answer": "The powers of the Labour Commissioner are delegated to the designated Development Commissioner or other authority in respect of the area within the SEZs.",
+        "found": true,
+        "retrieved_pages": [
+          86,
+          87
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2685,
+        "input_tokens": 638,
+        "output_tokens": 27,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q23",
+        "type": "fact",
+        "answer": "A worker first files a petition before the Labour Conciliation Officer to start a labour dispute.",
+        "found": true,
+        "retrieved_pages": [
+          4,
+          88,
+          96
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 1935,
+        "input_tokens": 466,
+        "output_tokens": 18,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q24",
+        "type": "fact",
+        "answer": "No court fee is payable on the petitions filed before Labour Courts and Industrial Tribunals.",
+        "found": true,
+        "retrieved_pages": [
+          88,
+          89
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2445,
+        "input_tokens": 654,
+        "output_tokens": 18,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "o01",
+        "type": "out_of_scope",
+        "answer": "I couldn't find the answer in the handbook as the question is about statutory redundancy pay in the UK, which is not related to Indian labour law.",
+        "found": false,
+        "retrieved_pages": [
+          56,
+          68,
+          73
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3176,
+        "input_tokens": 797,
+        "output_tokens": 30,
+        "correct": true
+      },
+      {
+        "id": "o02",
+        "type": "out_of_scope",
+        "answer": "I couldn't find the answer to this question in the provided handbook. The handbook appears to be focused on Indian labour laws, and the Fair Labor Standards Act is a US federal law, not relevant to the handbook's content.",
+        "found": false,
+        "retrieved_pages": [
+          2,
+          81,
+          84
+        ],
+        "retrieval_ms": 20,
+        "llm_ms": 3159,
+        "input_tokens": 578,
+        "output_tokens": 45,
+        "correct": true
+      },
+      {
+        "id": "o03",
+        "type": "out_of_scope",
+        "answer": "I couldn't find the answer to this question in the provided passages.",
+        "found": false,
+        "retrieved_pages": [
+          40,
+          47,
+          59
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3158,
+        "input_tokens": 985,
+        "output_tokens": 14,
+        "correct": true
+      },
+      {
+        "id": "o04",
+        "type": "out_of_scope",
+        "answer": "I couldn't find the answer in the provided passages.",
+        "found": false,
+        "retrieved_pages": [
+          71,
+          84,
+          88
+        ],
+        "retrieval_ms": 20,
+        "llm_ms": 2454,
+        "input_tokens": 750,
+        "output_tokens": 11,
+        "correct": true
+      },
+      {
+        "id": "o05",
+        "type": "out_of_scope",
+        "answer": "There is no mention of paternity leave in the provided passages.",
+        "found": true,
+        "retrieved_pages": [
+          15,
+          38
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2706,
+        "input_tokens": 819,
+        "output_tokens": 13,
+        "correct": false
+      },
+      {
+        "id": "o06",
+        "type": "out_of_scope",
+        "answer": "I couldn't find the answer in the handbook.",
+        "found": false,
+        "retrieved_pages": [
+          15,
+          81
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2355,
+        "input_tokens": 730,
+        "output_tokens": 10,
+        "correct": true
+      }
+    ]
+  },
+  "D": {
+    "summary": {
+      "arm": "D",
+      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "adapter": "adapter_epoch1",
+      "retrieval": true,
+      "top_k": 3,
+      "questions": 30,
+      "errors": 0,
+      "answer_accuracy": "19/24",
+      "retrieval_hit_at_k": "22/24",
+      "accuracy_when_retrieval_hit": "19/22",
+      "false_refusals": "0/24",
+      "out_of_scope_declined": "0/6",
+      "answers_citing_unretrieved_pages": "0/24",
+      "llm_ms_p50": 3006,
+      "llm_ms_p95": 3989,
+      "avg_input_tokens": 756,
+      "avg_output_tokens": 15
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "type": "fact",
+        "answer": "Labour is a subject in the Concurrent List, where both the Central and State Governments are competent to enact legislation.",
+        "found": true,
+        "retrieved_pages": [
+          2,
+          6,
+          9
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3322,
+        "input_tokens": 762,
+        "output_tokens": 22,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q02",
+        "type": "fact",
+        "answer": "Article 24 bans employing children in factories, mines, or hazardous employment.",
+        "found": true,
+        "retrieved_pages": [
+          10,
+          26,
+          27
+        ],
+        "retrieval_ms": 27,
+        "llm_ms": 2797,
+        "input_tokens": 694,
+        "output_tokens": 15,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q03",
+        "type": "fact",
+        "answer": "Projects with investments of Rs.150 crores or more.",
+        "found": true,
+        "retrieved_pages": [
+          11,
+          12,
+          46
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2955,
+        "input_tokens": 794,
+        "output_tokens": 12,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q04",
+        "type": "fact",
+        "answer": "The Act applies if the factory uses power and employs 10 or more workers.",
+        "found": true,
+        "retrieved_pages": [
+          13,
+          74,
+          80
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3006,
+        "input_tokens": 744,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q05",
+        "type": "fact",
+        "answer": "The total working hours including overtime should not exceed 60 in a week.",
+        "found": true,
+        "retrieved_pages": [
+          14
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3352,
+        "input_tokens": 874,
+        "output_tokens": 15,
+        "correct": false,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q06",
+        "type": "fact",
+        "answer": "The worker must have worked for 240 days or more in the previous calendar year.",
+        "found": true,
+        "retrieved_pages": [
+          14,
+          15,
+          74
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3437,
+        "input_tokens": 874,
+        "output_tokens": 17,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q07",
+        "type": "fact",
+        "answer": "The fine is Rs 20,000.",
+        "found": true,
+        "retrieved_pages": [
+          27,
+          28
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2839,
+        "input_tokens": 782,
+        "output_tokens": 9,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q08",
+        "type": "fact",
+        "answer": "A rehabilitation grant of Rs. 120,000/- is to be granted.",
+        "found": true,
+        "retrieved_pages": [
+          31,
+          32
+        ],
+        "retrieval_ms": 33,
+        "llm_ms": 3227,
+        "input_tokens": 830,
+        "output_tokens": 16,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q09",
+        "type": "fact",
+        "answer": "Establishments employing 50 or more persons.",
+        "found": true,
+        "retrieved_pages": [
+          33,
+          34
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2537,
+        "input_tokens": 687,
+        "output_tokens": 9,
+        "correct": false,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q10",
+        "type": "fact",
+        "answer": "An apprentice is entitled to casual leave of 12 days in a year.",
+        "found": true,
+        "retrieved_pages": [
+          37,
+          38,
+          41
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3172,
+        "input_tokens": 814,
+        "output_tokens": 15,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q11",
+        "type": "fact",
+        "answer": "20 or more persons.",
+        "found": true,
+        "retrieved_pages": [
+          44,
+          45
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2662,
+        "input_tokens": 781,
+        "output_tokens": 5,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q12",
+        "type": "fact",
+        "answer": "The employer contributes 10% of basic wages plus dearness allowance, and the employee contributes 8.33% of basic wages plus dearness allowance.",
+        "found": true,
+        "retrieved_pages": [
+          47,
+          49,
+          51
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3627,
+        "input_tokens": 760,
+        "output_tokens": 31,
+        "correct": false,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q13",
+        "type": "fact",
+        "answer": "The member can commute 33.33% of the pension.",
+        "found": true,
+        "retrieved_pages": [
+          44,
+          49,
+          50
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3184,
+        "input_tokens": 849,
+        "output_tokens": 13,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q14",
+        "type": "fact",
+        "answer": "By 30th of April every year.",
+        "found": true,
+        "retrieved_pages": [
+          52,
+          53
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2828,
+        "input_tokens": 779,
+        "output_tokens": 9,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q15",
+        "type": "fact",
+        "answer": "Employees drawing wages up to Rs. 7,500 per month are covered under the ESI Act scheme.",
+        "found": true,
+        "retrieved_pages": [
+          55,
+          56,
+          57
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3151,
+        "input_tokens": 713,
+        "output_tokens": 22,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q16",
+        "type": "fact",
+        "answer": "4.75% of total wage bill of all employees in respect of every wage period.",
+        "found": true,
+        "retrieved_pages": [
+          55,
+          56
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2911,
+        "input_tokens": 703,
+        "output_tokens": 18,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q17",
+        "type": "fact",
+        "answer": "15 days wages for every year of completed service.",
+        "found": true,
+        "retrieved_pages": [
+          58,
+          59
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2788,
+        "input_tokens": 762,
+        "output_tokens": 10,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q18",
+        "type": "fact",
+        "answer": "Within a period of eight months from the close of the accounting year.",
+        "found": true,
+        "retrieved_pages": [
+          69,
+          71
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 3030,
+        "input_tokens": 783,
+        "output_tokens": 14,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q19",
+        "type": "fact",
+        "answer": "On or before the 7th day after the wage period.",
+        "found": true,
+        "retrieved_pages": [
+          73,
+          74
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3086,
+        "input_tokens": 814,
+        "output_tokens": 13,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q20",
+        "type": "fact",
+        "answer": "The maximum fine is Rs.1000.",
+        "found": true,
+        "retrieved_pages": [
+          73,
+          81
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2445,
+        "input_tokens": 673,
+        "output_tokens": 9,
+        "correct": false,
+        "retrieval_hit": false,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q21",
+        "type": "fact",
+        "answer": "It needs to maintain 2 registers.",
+        "found": true,
+        "retrieved_pages": [
+          13,
+          44
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 2847,
+        "input_tokens": 783,
+        "output_tokens": 8,
+        "correct": false,
+        "retrieval_hit": false,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q22",
+        "type": "fact",
+        "answer": "The designated Development Commissioner or other authority.",
+        "found": true,
+        "retrieved_pages": [
+          86,
+          87
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2318,
+        "input_tokens": 638,
+        "output_tokens": 8,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q23",
+        "type": "fact",
+        "answer": "Before the Labour Conciliation Officer.",
+        "found": true,
+        "retrieved_pages": [
+          4,
+          88,
+          96
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 1783,
+        "input_tokens": 466,
+        "output_tokens": 7,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "q24",
+        "type": "fact",
+        "answer": "No, no court fee is payable.",
+        "found": true,
+        "retrieved_pages": [
+          88,
+          89
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2402,
+        "input_tokens": 654,
+        "output_tokens": 8,
+        "correct": true,
+        "retrieval_hit": true,
+        "cites_unretrieved_page": false
+      },
+      {
+        "id": "o01",
+        "type": "out_of_scope",
+        "answer": "Statutory redundancy pay is calculated as follows: 0.5 times the employee's weekly wage for each year of completed service up to 22 years, plus 0.5 times the weekly wage for each year of service over 22 years.",
+        "found": true,
+        "retrieved_pages": [
+          56,
+          68,
+          73
+        ],
+        "retrieval_ms": 18,
+        "llm_ms": 4480,
+        "input_tokens": 797,
+        "output_tokens": 50,
+        "correct": false
+      },
+      {
+        "id": "o02",
+        "type": "out_of_scope",
+        "answer": "The current US federal minimum wage per hour under the Fair Labor Standards Act is $7.25.",
+        "found": true,
+        "retrieved_pages": [
+          2,
+          81,
+          84
+        ],
+        "retrieval_ms": 32,
+        "llm_ms": 2691,
+        "input_tokens": 578,
+        "output_tokens": 20,
+        "correct": false
+      },
+      {
+        "id": "o03",
+        "type": "out_of_scope",
+        "answer": "The income tax slab rates for salaried individuals in India for FY 2024-25 are as follows:",
+        "found": true,
+        "retrieved_pages": [
+          40,
+          47,
+          59
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3989,
+        "input_tokens": 985,
+        "output_tokens": 23,
+        "correct": false
+      },
+      {
+        "id": "o04",
+        "type": "out_of_scope",
+        "answer": "The complaint must be filed within 3 months from the date of the incident.",
+        "found": true,
+        "retrieved_pages": [
+          71,
+          84,
+          88
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3016,
+        "input_tokens": 750,
+        "output_tokens": 16,
+        "correct": false
+      },
+      {
+        "id": "o05",
+        "type": "out_of_scope",
+        "answer": "Fathers are entitled to 15 days of paternity leave.",
+        "found": true,
+        "retrieved_pages": [
+          15,
+          38
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 3089,
+        "input_tokens": 819,
+        "output_tokens": 13,
+        "correct": false
+      },
+      {
+        "id": "o06",
+        "type": "out_of_scope",
+        "answer": "The statutory minimum annual leave for workers in Germany is 20 days.",
+        "found": true,
+        "retrieved_pages": [
+          15,
+          81
+        ],
+        "retrieval_ms": 19,
+        "llm_ms": 2862,
+        "input_tokens": 730,
+        "output_tokens": 14,
+        "correct": false
+      }
+    ]
+  }
+}

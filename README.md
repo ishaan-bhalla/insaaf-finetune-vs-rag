@@ -154,13 +154,50 @@ because `mlx-community` mirrors the weights ungated.
 
 ## Results
 
-Not yet run.
+Llama 3 8B Instruct (4-bit, MLX), 1-epoch LoRA on 532 pairs, greedy decoding. 24 in-scope
+questions plus 6 out-of-scope refusal tests.
 
-| Arm | Accuracy | Retrieval hit@3 | p50 latency | Status |
-|-----|----------|-----------------|-------------|--------|
-| A base, closed book | - | n/a | - | pending |
-| B tuned, closed book | - | n/a | - | pending |
-| C base + RAG | - | - | - | pending (Oct 2026 Groq run: 19/24, hit@3 21/24, for reference only) |
-| D tuned + RAG | - | - | - | pending |
+| Arm | Accuracy | Refused out-of-scope | hit@3 | Acc. given hit | p50 latency | Out tokens |
+|-----|----------|---------------------|-------|----------------|-------------|-----------|
+| A base, closed book | 9/24 | 3/6 | n/a | n/a | 2017 ms | 53 |
+| B tuned, closed book | 12/24 | **0/6** | n/a | n/a | 974 ms | 13 |
+| **C base + RAG** | **21/24** | **5/6** | 22/24 | 21/22 | 3101 ms | 29 |
+| D tuned + RAG | 19/24 | **0/6** | 22/24 | 19/22 | 3006 ms | 15 |
+
+**Retrieval wins, and it is not close.** C beats B by 9 questions. There is not one question the
+fine-tune answers that retrieval cannot — `only fine-tune solves: []`. The gain is one-directional.
+
+**The fine-tune destroyed refusal behaviour.** This is the result that matters, and the accuracy
+column cannot see it. The adapter answers *every* out-of-scope question: it states UK redundancy
+pay, US federal minimum wage and German annual leave with the same confidence it states Indian
+law, in both arms where it is loaded. The cause is in the training data rather than the method:
+all 532 pairs map a question to a confident short answer and none teaches declining, so the model
+learns an unconditional answer reflex and overwrites the base model's "I could not find that in
+the handbook." Median output length collapses 53 → 13 tokens. For a legal assistant, inventing
+foreign statute confidently is far worse than missing three facts.
+
+**Fine-tuning makes RAG worse** (D vs C: −2, and 5/6 → 0/6 refusals). Accuracy given a retrieval
+hit drops 21/22 → 19/22: trained to answer closed-book, the adapter leans on parametric memory and
+reads supplied context less carefully. Tuning and retrieval are not additive here; they conflict.
+
+**Fine-tuning does work closed-book, modestly**: B−A is +3 net, but that is +5 gained and 2 lost
+(q12 and q23 the base model knew). It reached 12 of a 17-question ceiling (training coverage 15
+∪ 9 the base already knew), so 71% of what was available to it.
+
+**q20 and q21 are solved by no arm.** Retrieval cannot reach them because both facts sit in chunks
+straddling a section boundary on page 75, and the fine-tune never saw them because decontamination
+correctly removed those pairs as near-paraphrases of the eval questions. Two independent failures
+landing on the same two questions.
+
+Arm C's 21/24 is above the Oct 2026 Groq run's 19/24, but that used gpt-oss-20b as the generator;
+the retrieval half is identical (hit@3 22/24 here, matching the standalone retrieval check).
+Reference point, not a reproduction.
+
+### What this does not show
+
+Nine of the 24 facts never reached the training set, and **six were destroyed by a stub filter of
+mine** rather than by anything methodological (see the ceiling section). So this run measures
+*"retrieval beats a 1-epoch LoRA on this dataset"*, not *"fine-tuning does not work for legal QA"*.
+The v2 pipeline fixes the filter and adds refusal examples; its ceiling is 21/24.
 
 Handbook: *A Handbook on Employee Relations and Labour Laws in India*, Rajkumar S. Adukia.
