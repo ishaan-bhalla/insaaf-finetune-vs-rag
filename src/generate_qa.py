@@ -64,9 +64,15 @@ def ask(model: str, prompt: str, timeout: float) -> dict:
     return json.loads(match.group(0))
 
 
-def valid(pair: dict, page_text: str) -> bool:
+def valid(pair, page_text: str) -> bool:
     """Keep only well-formed pairs. Length bounds catch the two common generator failures:
-    a one-word 'question', and an 'answer' that restates the whole page."""
+    a one-word 'question', and an 'answer' that restates the whole page.
+
+    The isinstance guard is not defensive padding: gpt-oss:20b returned
+    {"pairs": ["...", "..."]} - a list of bare strings - on page 27, which is schema-valid
+    JSON and still the wrong shape."""
+    if not isinstance(pair, dict):
+        return False
     q, a = pair.get("question", ""), pair.get("answer", "")
     if not isinstance(q, str) or not isinstance(a, str):
         return False
@@ -113,15 +119,23 @@ def main() -> None:
                 print(f"p{p['page']:>3}: FAILED {type(e).__name__}: {e}", file=sys.stderr, flush=True)
                 failed += 1
                 continue
-            pairs = [q for q in data.get("pairs", []) if valid(q, p["text"])]
-            for q in pairs:
-                f.write(json.dumps({"page": p["page"], "question": q["question"].strip(),
-                                    "answer": q["answer"].strip(),
-                                    "evidence": str(q.get("evidence", "")).strip(),
-                                    "model": args.model}) + "\n")
+            # One malformed page must never end the run: 89 pages is too long a job to lose
+            # to a single bad reply, and the whole point of the resume logic is continuity.
+            try:
+                raw_pairs = data.get("pairs", []) if isinstance(data, dict) else []
+                pairs = [q for q in raw_pairs if valid(q, p["text"])]
+                for q in pairs:
+                    f.write(json.dumps({"page": p["page"], "question": q["question"].strip(),
+                                        "answer": q["answer"].strip(),
+                                        "evidence": str(q.get("evidence", "")).strip(),
+                                        "model": args.model}) + "\n")
+            except Exception as e:
+                print(f"p{p['page']:>3}: MALFORMED {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+                failed += 1
+                continue
             f.flush()
             kept += len(pairs)
-            raw = len(data.get("pairs", []))
+            raw = len(raw_pairs)
             print(f"p{p['page']:>3}: {len(pairs):>2}/{raw:<2} pairs  {time.perf_counter()-started:5.1f}s", flush=True)
 
     print(f"\nkept {kept} pairs, {failed} pages failed -> {OUT.relative_to(ROOT)}")

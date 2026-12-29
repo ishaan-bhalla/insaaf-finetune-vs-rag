@@ -13,8 +13,8 @@ Two decisions here carry the experiment:
    splitting at random puts near-copies of a val fact in train and makes val loss meaningless
    as a signal of anything but memorisation.
 
-Writes data/train.jsonl, data/val.jsonl (OpenAI-style "messages" records, which both
-TRL's SFTTrainer and Unsloth read directly).
+Writes data/mlx/train.jsonl and data/mlx/valid.jsonl ("messages" records, the chat format
+mlx_lm reads directly; the directory layout and those two filenames are what --data expects).
 """
 import argparse
 import json
@@ -27,8 +27,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from eval_arms import closed_book_prompt   # noqa: E402  - the single source of prompt truth
 
 CLEAN = ROOT / "data" / "qa_clean.jsonl"
-TRAIN = ROOT / "data" / "train.jsonl"
-VAL = ROOT / "data" / "val.jsonl"
+# mlx_lm's --data takes a DIRECTORY and insists on these two filenames.
+MLX_DIR = ROOT / "data" / "mlx"
+TRAIN = MLX_DIR / "train.jsonl"
+VAL = MLX_DIR / "valid.jsonl"
 STATS = ROOT / "results" / "dataset_stats.json"
 
 
@@ -53,6 +55,7 @@ def main() -> None:
 
     train = [record(r) for r in rows if r["page"] not in val_pages]
     val = [record(r) for r in rows if r["page"] in val_pages]
+    MLX_DIR.mkdir(parents=True, exist_ok=True)
     for path, data in ((TRAIN, train), (VAL, val)):
         with path.open("w") as f:
             for rec in data:

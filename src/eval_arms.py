@@ -1,8 +1,8 @@
 """Score the four arms of the fine-tune vs RAG comparison on the same 30 questions.
 
-    python src/eval_arms.py --arm C --model llama3:latest        # reproduce the Oct 2026 baseline
-    python src/eval_arms.py --arm B --model insaaf-lora:latest   # fine-tuned, closed book
-    python src/eval_arms.py --all --base llama3:latest --tuned insaaf-lora:latest
+    python src/eval_arms.py --arm C                  # reproduce the Oct 2026 baseline
+    python src/eval_arms.py --arm B --adapter adapter/
+    python src/eval_arms.py --all --adapter adapter/
 
                  retrieval   weights      what it answers
     arm A        none        base         is the handbook already in Llama 3's pretraining?
@@ -14,6 +14,11 @@ Scoring is copied from the Insaaf Insight harness (eval/run_eval.py) so arm C is
 to the 23 Oct 2026 run rather than merely similar: same answer-key matching, same unicode
 normalisation, same refusal detection, same retrieval settings (1000/200 chunks,
 all-MiniLM-L6-v2, k=3).
+
+All four arms run through MLX on the same 4-bit Llama 3 8B Instruct weights. The tuned arms
+are the identical code path with an adapter attached, so nothing but the adapter differs
+between A and B, or between C and D. Serving the base from one runtime and the fine-tune from
+another would confound quantisation and sampling differences with the effect being measured.
 """
 import argparse
 import json
@@ -22,12 +27,11 @@ import re
 import time
 from functools import lru_cache
 
-import httpx
-
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data" / "eval_questions.jsonl"
 PDF = ROOT / "data" / "handbook.pdf"
-OLLAMA = "http://localhost:11434/api/chat"
+BASE_MODEL = "mlx-community/Meta-Llama-3-8B-Instruct-4bit"   # ungated mirror; no HF token needed
+MAX_TOKENS = 320
 TOP_K = 3
 CHUNK_SIZE, CHUNK_OVERLAP = 1000, 200
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -90,21 +94,31 @@ def pct(values, p):
     return round(vals[min(len(vals) - 1, int(p * len(vals)))]) if vals else None
 
 
-def ask(model: str, prompt: str, timeout: float = 300.0) -> dict:
+@lru_cache(maxsize=2)
+def load_llm(adapter: str | None):
+    """Base weights, optionally with a LoRA adapter layered on. Cached so --all loads each of the
+    two configurations once rather than once per question."""
+    from mlx_lm import load
+    return load(BASE_MODEL, adapter_path=adapter)
+
+
+def ask(adapter: str | None, prompt: str) -> dict:
+    from mlx_lm import generate
+    from mlx_lm.sample_utils import make_sampler
+
+    model, tokenizer = load_llm(adapter)
+    chat = tokenizer.apply_chat_template([{"role": "user", "content": prompt}],
+                                         add_generation_prompt=True, tokenize=False)
     started = time.perf_counter()
-    r = httpx.post(OLLAMA, timeout=timeout, json={
-        "model": model, "messages": [{"role": "user", "content": prompt}],
-        "stream": False, "options": {"temperature": 0},
-    })
-    r.raise_for_status()
-    body = r.json()
-    return {"answer": body["message"]["content"].strip(),
+    text = generate(model, tokenizer, prompt=chat, max_tokens=MAX_TOKENS,
+                    sampler=make_sampler(temp=0.0), verbose=False)   # greedy: reruns are identical
+    return {"answer": text.strip(),
             "llm_ms": round((time.perf_counter() - started) * 1000),
-            "input_tokens": body.get("prompt_eval_count"),
-            "output_tokens": body.get("eval_count")}
+            "input_tokens": len(tokenizer.encode(chat)),
+            "output_tokens": len(tokenizer.encode(text))}
 
 
-def run_arm(arm: str, model: str, items: list) -> dict:
+def run_arm(arm: str, adapter: str | None, items: list) -> dict:
     _, use_rag = ARMS[arm]
     if use_rag:
         get_vector_store()           # build the index before anything is timed
@@ -121,7 +135,7 @@ def run_arm(arm: str, model: str, items: list) -> dict:
             prompt = closed_book_prompt(item["question"])
 
         try:
-            out = ask(model, prompt)
+            out = ask(adapter, prompt)
         except Exception as e:
             rows.append({"id": item["id"], "type": item["type"], "error": f"{type(e).__name__}: {e}"})
             print(f"  {item['id']}: ERROR {e}", flush=True)
@@ -147,7 +161,7 @@ def run_arm(arm: str, model: str, items: list) -> dict:
     oos = [r for r in ok if r["type"] == "out_of_scope"]
     hits = [r for r in facts if r.get("retrieval_hit")]
     summary = {
-        "arm": arm, "model": model, "retrieval": use_rag, "top_k": TOP_K if use_rag else None,
+        "arm": arm, "base_model": BASE_MODEL, "adapter": adapter, "retrieval": use_rag, "top_k": TOP_K if use_rag else None,
         "questions": len(items), "errors": len(rows) - len(ok),
         "answer_accuracy": f"{sum(r['correct'] for r in facts)}/{len(facts)}",
         "retrieval_hit_at_k": f"{len(hits)}/{len(facts)}" if use_rag else None,
@@ -168,9 +182,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=list(ARMS))
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--model", help="the Ollama model for a single --arm run")
-    ap.add_argument("--base", default="llama3:latest")
-    ap.add_argument("--tuned", default="insaaf-lora:latest")
+    ap.add_argument("--adapter", default="adapter",
+                    help="path to the trained LoRA adapter, used by arms B and D")
     ap.add_argument("--tag", default="", help="suffix for the results filename")
     args = ap.parse_args()
 
@@ -179,12 +192,19 @@ def main() -> None:
     if not arms or arms == [None]:
         ap.error("pass --arm {A,B,C,D} or --all")
 
+    needs_adapter = [a for a in arms if ARMS[a][0] == "tuned"]
+    if needs_adapter and not pathlib.Path(args.adapter).exists():
+        ap.error(f"arms {', '.join(needs_adapter)} need a trained adapter; "
+                 f"{args.adapter!r} does not exist. Run src/train_lora.py first, "
+                 f"or score only the base arms with --arm A / --arm C.")
+
     results = {}
     for arm in arms:
         which, _ = ARMS[arm]
-        model = args.model if (args.arm and args.model) else (args.base if which == "base" else args.tuned)
-        print(f"\n=== arm {arm}: {'RAG' if ARMS[arm][1] else 'closed book'}, {model} ===", flush=True)
-        results[arm] = run_arm(arm, model, items)
+        adapter = args.adapter if which == "tuned" else None
+        label = f"adapter={adapter}" if adapter else "base weights"
+        print(f"\n=== arm {arm}: {'RAG' if ARMS[arm][1] else 'closed book'}, {label} ===", flush=True)
+        results[arm] = run_arm(arm, adapter, items)
         print(json.dumps(results[arm]["summary"], indent=2), flush=True)
 
     out = ROOT / "results" / f"arms_{'-'.join(arms)}{args.tag}.json"

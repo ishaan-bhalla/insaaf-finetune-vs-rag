@@ -2,3 +2,33 @@ skipping 6 table pages: 19, 20, 21, 22, 23, 24
 89 pages to do (0 already in qa_raw.jsonl), model=gpt-oss:20b
 p  2: 10/10 pairs   69.4s
 p  3: 10/10 pairs   49.7s
+p  4:  8/10 pairs   56.1s
+p  5:  3/5  pairs   84.7s
+p  6: 10/10 pairs   55.5s
+p  7: 10/10 pairs   48.9s
+p  8:  7/10 pairs   72.1s
+p  9: 10/10 pairs   52.8s
+p 10: 10/10 pairs  136.5s
+p 11:  8/10 pairs   68.4s
+p 12: 10/10 pairs   79.3s
+p 13: 10/10 pairs   75.5s
+p 14: 10/10 pairs   80.3s
+p 15: FAILED HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost:11434/api/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+p 16: 10/10 pairs   63.4s
+p 17: 10/10 pairs   39.6s
+p 18: 10/10 pairs   57.0s
+p 25: 10/10 pairs   42.4s
+p 26:  9/10 pairs  133.5s
+Traceback (most recent call last):
+  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 131, in <module>
+    main()
+  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 116, in main
+    pairs = [q for q in data.get("pairs", []) if valid(q, p["text"])]
+                                                 ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 70, in valid
+    q, a = pair.get("question", ""), pair.get("answer", "")
+           ^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+skipping 6 table pages: 19, 20, 21, 22, 23, 24
+71 pages to do (18 already in qa_raw.jsonl), model=gpt-oss:20b

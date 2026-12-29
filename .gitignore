@@ -3,3 +3,5 @@ venv/
 .env
 adapter/
 *.gguf
+models/
+results/*.log

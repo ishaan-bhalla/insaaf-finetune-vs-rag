@@ -21,7 +21,7 @@ Four arms, same 30 questions, same scoring, same base model:
 |-----|-----------|---------|------------------|
 | A | none | Llama 3 8B base | Is the handbook already in pretraining? The control. |
 | B | none | QLoRA fine-tuned | Can a fine-tune hold the corpus with no retrieval? |
-| C | top-3 FAISS | Llama 3 8B base | The existing system. Baseline: hit@3 21/24, accuracy 19/24. |
+| C | top-3 FAISS | Llama 3 8B base | The existing retrieval system, re-measured on local weights. |
 | D | top-3 FAISS | QLoRA fine-tuned | Does fine-tuning add anything *on top of* retrieval? |
 
 Arm A is what makes the rest readable. If a base model already scores well closed-book, the
@@ -45,9 +45,13 @@ Four things, each one a decision that would otherwise quietly invalidate the res
   not leakage. A training pair that *restates an eval question* is leakage, so those are dropped
   by cosine similarity and the surviving distribution is reported in
   `results/contamination_report.json` for a sceptic to check.
-- **Arm C must reproduce 19/24.** Same chunking (1000/200), same encoder (all-MiniLM-L6-v2),
-  same k=3, same answer-key matching as the 23 Oct 2026 run. If arm C does not land on the
-  known number, the harness is wrong and nothing else is trustworthy yet.
+- **Arm C is the anchor, but not a reproduction.** It uses the same chunking (1000/200),
+  encoder (all-MiniLM-L6-v2), k=3 and answer-key matching as the 23 Oct 2026 run, so the
+  retrieval half is identical. The generator is not: that run used gpt-oss-20b on Groq, and
+  arm C uses 4-bit Llama 3 8B locally. So 19/24 is a **reference point, not a target** - arm C
+  is expected to differ, and the comparison that matters is A vs B vs C vs D measured here,
+  on one runtime, on one day. Quoting the Groq number as though this harness reproduced it
+  would be the easiest way to make this whole repo untrustworthy.
 
 ## Data quality
 
@@ -63,27 +67,31 @@ not by eye (`filter_quality.py`):
 ## Pipeline
 
 ```bash
-python src/extract.py           # handbook -> data/pages.jsonl, with numeric_share per page
-python src/generate_qa.py       # -> data/qa_raw.jsonl    (local Ollama, free, resumable)
-python src/filter_quality.py    # -> data/qa_filtered.jsonl + results/quality_report.json
-python src/decontaminate.py     # -> data/qa_clean.jsonl   + results/contamination_report.json
-python src/build_dataset.py     # -> data/train.jsonl, data/val.jsonl
-# train on Colab T4 (bitsandbytes 4-bit is CUDA-only), bring back the ~80 MB adapter
-python src/eval_arms.py --all --base llama3:latest --tuned insaaf-lora:latest
+./src/fetch_model.sh                 # resumable base-model download
+python src/extract.py                # handbook -> data/pages.jsonl, with numeric_share per page
+python src/generate_qa.py            # -> data/qa_raw.jsonl  (local Ollama, free, resumable)
+python src/filter_quality.py         # -> data/qa_filtered.jsonl  + results/quality_report.json
+python src/decontaminate.py          # -> data/qa_clean.jsonl     + results/contamination_report.json
+python src/build_dataset.py          # -> data/mlx/{train,valid}.jsonl
+python src/train_lora.py             # -> adapter/                + results/train_summary.json
+python src/eval_arms.py --all        # -> results/arms_A-B-C-D.json
 ```
 
-Generation runs on a local 20B model, so the corpus never leaves the machine and the data
-costs nothing. Only the fine-tune needs a GPU.
+**Everything runs on one laptop.** Generation uses a local 20B model through Ollama, so the
+corpus never leaves the machine and the data costs nothing. Training is LoRA over a 4-bit base
+on Metal via MLX: the usual peft/bitsandbytes QLoRA recipe needs CUDA kernels that do not exist
+for Apple Silicon, and MLX does the same job natively. No Colab, and no Meta licence gate,
+because `mlx-community` mirrors the weights ungated.
 
 ## Results
 
-Not yet run. Arm C's target is the published baseline below; the other three are open.
+Not yet run.
 
 | Arm | Accuracy | Retrieval hit@3 | p50 latency | Status |
 |-----|----------|-----------------|-------------|--------|
 | A base, closed book | - | n/a | - | pending |
 | B tuned, closed book | - | n/a | - | pending |
-| C base + RAG | 19/24 (Oct 2026) | 21/24 | 6.7 s (Groq) | to reproduce locally |
+| C base + RAG | - | - | - | pending (Oct 2026 Groq run: 19/24, hit@3 21/24, for reference only) |
 | D tuned + RAG | - | - | - | pending |
 
 Handbook: *A Handbook on Employee Relations and Labour Laws in India*, Rajkumar S. Adukia.
