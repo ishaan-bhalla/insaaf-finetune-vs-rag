@@ -1,0 +1,312 @@
+{
+  "in_scope_questions": 24,
+  "refusal_questions": [
+    "o01",
+    "o02",
+    "o03",
+    "o04",
+    "o05",
+    "o06"
+  ],
+  "refusal_note": "No answer_keys: the correct behaviour is refusal, so these are not coverage misses.",
+  "fact_in_training_on_gold_page": 14,
+  "fact_in_training_anywhere": 15,
+  "arm_b_ceiling": 15,
+  "arm_b_ceiling_note": "Arm B answers closed-book, so it cannot exceed 15/24 regardless of how well it trains. Read any arm B vs arm C gap against this number, not against 24.",
+  "no_training_coverage": [
+    "q02",
+    "q03",
+    "q06",
+    "q10",
+    "q14",
+    "q19",
+    "q20",
+    "q21",
+    "q24"
+  ],
+  "generated_then_removed_by_filtering": [
+    "q02",
+    "q03",
+    "q06",
+    "q10",
+    "q19",
+    "q20",
+    "q21",
+    "q24"
+  ],
+  "filtering_note": "These facts were generated and then dropped - mostly by decontaminate.py, as near-paraphrases of the eval question. That is correct behaviour, not a bug: keeping them would be training on the test. It does mean the fine-tune is deprived of exactly the facts under test.",
+  "per_question": [
+    {
+      "id": "q01",
+      "question": "Is labour a central or state subject under the Indian Constitution?",
+      "gold_pages": [
+        6,
+        9
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q02",
+      "question": "Which article of the Constitution bans employing children in factories?",
+      "gold_pages": [
+        10
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q03",
+      "question": "Above what investment size does the labour policy offer a special conciliation mechanism for projects?",
+      "gold_pages": [
+        12
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q04",
+      "question": "How many workers does a factory using power need to employ before the Factories Act applies?",
+      "gold_pages": [
+        13
+      ],
+      "on_gold_page": false,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q05",
+      "question": "What is the maximum number of hours a factory worker can be made to work in a week?",
+      "gold_pages": [
+        14
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q06",
+      "question": "How many days must a factory worker have worked in the previous calendar year to qualify for annual leave with wages?",
+      "gold_pages": [
+        15
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q07",
+      "question": "What is the maximum fine for employing a child in a banned occupation under the Child Labour Act?",
+      "gold_pages": [
+        27,
+        28
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q08",
+      "question": "How much rehabilitation grant is a freed bonded labourer entitled to?",
+      "gold_pages": [
+        32
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q09",
+      "question": "From what workforce size must a non-agricultural establishment notify vacancies to employment exchanges?",
+      "gold_pages": [
+        33
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q10",
+      "question": "How many days of casual leave is an apprentice entitled to each year?",
+      "gold_pages": [
+        38
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q11",
+      "question": "What is the minimum headcount for an establishment to be covered by the EPF Act?",
+      "gold_pages": [
+        43,
+        44
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q12",
+      "question": "What percentage of pay do the employer and the employee each contribute to the Provident Fund?",
+      "gold_pages": [
+        47,
+        48,
+        49
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q13",
+      "question": "What portion of the pension can a member commute under the Employees' Pension Scheme?",
+      "gold_pages": [
+        50
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q14",
+      "question": "By what date each year must the employer submit Form 3A to the Provident Fund office?",
+      "gold_pages": [
+        53
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": false,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q15",
+      "question": "Up to what monthly wage are employees covered under the ESI Act after the April 2004 revision?",
+      "gold_pages": [
+        55,
+        56
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q16",
+      "question": "What is the employer's ESI contribution rate?",
+      "gold_pages": [
+        56
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q17",
+      "question": "How many days' wages are paid as gratuity for each completed year of service?",
+      "gold_pages": [
+        58,
+        59
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q18",
+      "question": "Within how long after the end of the accounting year must annual bonus be paid?",
+      "gold_pages": [
+        60,
+        71
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q19",
+      "question": "By which day after the wage period ends must wages be paid under the Payment of Wages Act?",
+      "gold_pages": [
+        74
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q20",
+      "question": "What is the maximum fine an employer can impose on a worker in a month under the Payment of Wages Act?",
+      "gold_pages": [
+        75
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q21",
+      "question": "How many registers does a small establishment with 10 to 19 employees need to maintain?",
+      "gold_pages": [
+        75
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    },
+    {
+      "id": "q22",
+      "question": "Inside an SEZ, who exercises the powers of the Labour Commissioner?",
+      "gold_pages": [
+        86
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q23",
+      "question": "Where does a worker first file a petition to start a labour dispute?",
+      "gold_pages": [
+        88
+      ],
+      "on_gold_page": true,
+      "anywhere": true,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": false
+    },
+    {
+      "id": "q24",
+      "question": "Do I have to pay court fees to file a petition in a Labour Court or Industrial Tribunal?",
+      "gold_pages": [
+        89
+      ],
+      "on_gold_page": false,
+      "anywhere": false,
+      "in_raw_before_filtering": true,
+      "lost_to_filtering": true
+    }
+  ]
+}

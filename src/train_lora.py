@@ -34,7 +34,13 @@ def main() -> None:
     ap.add_argument("--base", default=BASE)
     ap.add_argument("--epochs", type=float, default=3.0)
     ap.add_argument("--batch-size", type=int, default=4)
-    ap.add_argument("--learning-rate", type=float, default=1e-4)
+    # 1e-5 is mlx_lm's own default. The first run of this script used 1e-4 while also adapting
+    # every layer, and diverged: validation loss went 3.195 at iter 1 -> 7.086 at iter 133, i.e.
+    # the adapter made the model markedly worse than the base it started from, and train loss
+    # spiked to 14.9 before plateauing near 6.5. Raising the layer count and the learning rate
+    # together is what did it; all layers is fine at this rate.
+    # See results/diverged_run_lr1e-4/train.log.
+    ap.add_argument("--learning-rate", type=float, default=1e-5)
     ap.add_argument("--num-layers", type=int, default=-1,
                     help="-1 adapts every layer; the default 16 underfits factual recall, "
                          "which is exactly what arm B is being asked to do")
@@ -57,7 +63,9 @@ def main() -> None:
            "--learning-rate", str(args.learning_rate),
            "--max-seq-length", str(args.max_seq_length),
            "--adapter-path", str(ADAPTER),
-           "--steps-per-report", "10", "--steps-per-eval", str(steps_per_epoch),
+           # Validate every 50 steps, not once an epoch. At one eval per epoch the first run's
+           # divergence was invisible for 25 minutes; at 50 it surfaces in about three.
+           "--steps-per-report", "10", "--steps-per-eval", str(min(50, steps_per_epoch)),
            "--val-batches", "-1", "--save-every", str(steps_per_epoch),
            "--grad-checkpoint",
            # Loss on the assistant turn only. Without it the loss is dominated by the fixed
