@@ -78,3 +78,38 @@ p 68: 10/10 pairs   98.6s
 p 69:  9/10 pairs  120.8s
 p 70:  9/10 pairs   83.7s
 p 71: 10/10 pairs   76.1s
+p 72: FAILED HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost:11434/api/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+p 73: 10/10 pairs   64.4s
+p 74:  9/10 pairs   81.5s
+p 75: 10/10 pairs   51.4s
+p 76:  7/10 pairs   46.6s
+p 77:  9/10 pairs   61.5s
+p 78: 10/10 pairs   61.1s
+p 79: 10/10 pairs   95.0s
+p 80:  7/8  pairs   75.2s
+p 81: FAILED ValueError: no JSON object in reply: ''
+p 82: 10/10 pairs  164.6s
+p 83: 10/10 pairs  152.0s
+p 84:  9/10 pairs   77.3s
+p 85:  8/10 pairs  105.2s
+p 86:  9/10 pairs   72.7s
+p 87: 10/10 pairs   67.7s
+p 88: 10/10 pairs   64.1s
+p 89: 10/10 pairs   91.8s
+p 90: 10/10 pairs   57.9s
+p 91: 10/10 pairs   68.4s
+p 92: 10/10 pairs   55.7s
+p 93: 10/10 pairs   76.5s
+p 94: 10/10 pairs   29.8s
+p 95:  8/10 pairs   38.7s
+p 96: 10/10 pairs   86.4s
+
+kept 647 pairs, 2 pages failed -> data/qa_raw.jsonl
+nohup: ../Insaaf-Insight/venv/bin/python: No such file or directory
+skipping 6 table pages: 19, 20, 21, 22, 23, 24
+2 pages to do (87 already in qa_raw.jsonl), model=gpt-oss:20b
+p 72: 10/10 pairs   78.9s
+p 81: FAILED ValueError: no JSON object in reply: ''
+
+kept 10 pairs, 1 pages failed -> data/qa_raw.jsonl

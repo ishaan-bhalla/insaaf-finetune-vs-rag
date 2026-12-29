@@ -25,7 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "mlx"
 ADAPTER = ROOT / "adapter"
 SUMMARY = ROOT / "results" / "train_summary.json"
-BASE = "mlx-community/Meta-Llama-3-8B-Instruct-4bit"
+sys.path.insert(0, str(ROOT / "src"))
+from eval_arms import BASE_MODEL as BASE   # noqa: E402  single source of truth for the weights
 
 
 def main() -> None:

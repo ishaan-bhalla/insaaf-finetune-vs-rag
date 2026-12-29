@@ -20,7 +20,11 @@ import pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "qa_raw.jsonl"
+# Input is the QUALITY-FILTERED set, not qa_raw.jsonl. Reading the raw file here silently
+# discards filter_quality.py's work: the stub, circular and near-duplicate pairs it found are
+# still written to qa_clean.jsonl and go on to train the adapter, while quality_report.json
+# reports cuts that never happened. Keep these two stages chained.
+RAW = ROOT / "data" / "qa_filtered.jsonl"
 EVAL = ROOT / "data" / "eval_questions.jsonl"
 OUT = ROOT / "data" / "qa_clean.jsonl"
 REPORT = ROOT / "results" / "contamination_report.json"

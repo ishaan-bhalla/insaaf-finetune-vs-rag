@@ -1,0 +1,92 @@
+{
+  "thresholds": {
+    "max_containment": 0.8,
+    "max_similarity": 0.92,
+    "min_answer_chars": 25
+  },
+  "pairs_in": 822,
+  "pairs_kept": 630,
+  "dropped_by_reason": {
+    "stub_answer": 122,
+    "circular": 43,
+    "near_duplicate_question": 27
+  },
+  "pages_covered": 88,
+  "pairs_per_page": {
+    "min": 1,
+    "median": 8,
+    "max": 10
+  },
+  "pages_with_no_surviving_pair": [
+    1,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    81
+  ],
+  "examples_dropped": [
+    {
+      "reason": "stub_answer",
+      "question": "Which act is referenced for factories regulation?",
+      "answer": "The Factories Act, 1948."
+    },
+    {
+      "reason": "near_duplicate_question",
+      "question": "Which act is listed under section 2.4?",
+      "answer": "The Employment Exchanges (Compulsory Notification of Vacancies) Act, 1959"
+    },
+    {
+      "reason": "near_duplicate_question",
+      "question": "Which act is listed under section 2.7?",
+      "answer": "The Employees State Insurance Act (ESI Act), 1948"
+    },
+    {
+      "reason": "circular",
+      "question": "Which section explains the stages of adjudication in labour or industrial disputes?",
+      "answer": "4.5 Stages of adjudication in labour or industrial disputes"
+    },
+    {
+      "reason": "stub_answer",
+      "question": "Which section of Part 4 discusses where to file a labour dispute?",
+      "answer": "4.2 Where to file?"
+    },
+    {
+      "reason": "circular",
+      "question": "Which section of Part 4 lists matters that fall within the jurisdiction of Industrial Tribunals?",
+      "answer": "4.3 What matters fall within the jurisdiction of Industrial Tribunals?"
+    },
+    {
+      "reason": "circular",
+      "question": "Which section of Part 5 provides the address of Labour Commissioners?",
+      "answer": "5.1 Address of Labour Commissioners"
+    },
+    {
+      "reason": "stub_answer",
+      "question": "Which section of Part 5 contains information about the author?",
+      "answer": "5.2 About the Author"
+    },
+    {
+      "reason": "stub_answer",
+      "question": "How many labour legislations have been enacted by the Central Government?",
+      "answer": "Over 45 legislations."
+    },
+    {
+      "reason": "stub_answer",
+      "question": "Into how many categories can Labour Laws be classified?",
+      "answer": "Eight categories."
+    },
+    {
+      "reason": "circular",
+      "question": "Which act deals with standing orders for industrial employment?",
+      "answer": "The Industrial Employment (Standing Orders) Act, 1946."
+    },
+    {
+      "reason": "circular",
+      "question": "Which act provides for minimum wages and was enacted in 1948?",
+      "answer": "The Minimum Wages Act, 1948."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 2026,
+  "train_pairs": 532,
+  "val_pairs": 94,
+  "train_pages": 76,
+  "val_pages": [
+    15,
+    17,
+    36,
+    48,
+    61,
+    72,
+    73,
+    79,
+    82,
+    85,
+    88,
+    91
+  ],
+  "split": "by page, so no page appears in both files",
+  "prompt_source": "eval_arms.closed_book_prompt (imported, not copied)"
+}

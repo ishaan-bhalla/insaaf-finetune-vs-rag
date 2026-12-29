@@ -30,7 +30,12 @@ from functools import lru_cache
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data" / "eval_questions.jsonl"
 PDF = ROOT / "data" / "handbook.pdf"
-BASE_MODEL = "mlx-community/Meta-Llama-3-8B-Instruct-4bit"   # ungated mirror; no HF token needed
+BASE_REPO = "mlx-community/Meta-Llama-3-8B-Instruct-4bit"   # ungated mirror; no HF token needed
+LOCAL_MODEL = ROOT / "models" / "llama3-8b-4bit"
+# Prefer the local copy fetched by src/fetch_model.sh. train_lora.py imports BASE_MODEL from here,
+# so the adapter is always trained against the exact weights every arm is evaluated on - pointing
+# one at the local directory and the other at the repo id would silently compare two downloads.
+BASE_MODEL = str(LOCAL_MODEL) if (LOCAL_MODEL / "config.json").exists() else BASE_REPO
 MAX_TOKENS = 320
 TOP_K = 3
 CHUNK_SIZE, CHUNK_OVERLAP = 1000, 200
