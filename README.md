@@ -184,8 +184,10 @@ questions plus 6 out-of-scope refusal tests.
 | **C base + RAG** | **21/24** | **5/6** | 22/24 | 21/22 | 3101 ms | 29 |
 | D tuned + RAG | 19/24 | **0/6** | 22/24 | 19/22 | 3006 ms | 15 |
 
-**Retrieval wins, and it is not close.** C beats B by 9 questions. There is not one question the
-fine-tune answers that retrieval cannot — `only fine-tune solves: []`. The gain is one-directional.
+**Retrieval wins, and it is not close.** C beats B by 9 questions — 9 gained, 0 lost, exact
+McNemar p=0.0039. There is not one question the fine-tune answers that retrieval cannot —
+`only fine-tune solves: []`. That the gain is entirely one-directional is what makes 9 flips
+significant on a set this small.
 
 **The fine-tune destroyed refusal behaviour.** This is the result that matters, and the accuracy
 column cannot see it. The adapter answers *every* out-of-scope question: it states UK redundancy
@@ -196,13 +198,16 @@ learns an unconditional answer reflex and overwrites the base model's "I could n
 the handbook." Median output length collapses 53 → 13 tokens. For a legal assistant, inventing
 foreign statute confidently is far worse than missing three facts.
 
-**Fine-tuning makes RAG worse** (D vs C: −2, and 5/6 → 0/6 refusals). Accuracy given a retrieval
-hit drops 21/22 → 19/22: trained to answer closed-book, the adapter leans on parametric memory and
-reads supplied context less carefully. Tuning and retrieval are not additive here; they conflict.
+**Stacked on RAG, the adapter costs refusal behaviour — not accuracy.** D vs C is −2 (q05 and q12
+lost, nothing gained), which is p=0.50: noise, and not grounds for saying fine-tuning makes RAG
+worse on facts. What is not noise is 5/6 → 0/6 on refusals. The accuracy-given-hit drop
+(21/22 → 19/22) is those same two questions and carries no more weight than the −2 does.
 
-**Fine-tuning does work closed-book, modestly**: B−A is +3 net, but that is +5 gained and 2 lost
-(q12 and q23 the base model knew). It reached 12 of a 17-question ceiling (training coverage 15
-∪ 9 the base already knew), so 71% of what was available to it.
+**Closed-book, the fine-tune is not measurably better than the base model.** B−A is +3 net, but
+that is 5 gained against 2 lost (q12 and q23, which the base model knew) — exact McNemar p=0.45,
+indistinguishable from the two arms being identical. It reached 12 of a 17-question ceiling
+(training coverage 15 ∪ 9 the base already knew), so 71% of what was available to it; read that as
+descriptive of this run, not as a demonstrated gain.
 
 **q20 and q21 are solved by no arm.** Retrieval cannot reach them because both facts sit in chunks
 straddling a section boundary on page 75, and the fine-tune never saw them because decontamination
@@ -235,12 +240,17 @@ touches the adapter, so this is the control confirming nothing else moved betwee
 0/24, so the model did not simply become reluctant to answer. Teaching refusal cost nothing in
 willingness to answer in-scope questions. D is now the only arm that declines all six.
 
-**But closed-book accuracy fell, 12/24 → 7/24, while the ceiling rose 15 → 20.** The adapter is
-now *net negative* on facts (B−A = −2). It is not refusing — it answers all 24 and gets them
-wrong, with confident, plausible, incorrect figures: Article 43 for Article 24, 60 hours for 48,
-30 days for 240, Rs 10,000 for Rs 20,000.
+**Closed-book accuracy reads 7/24 against v1's 12/24, but that drop is not established.** The
+v1 → v2 comparison on arm B is 2 gained against 7 lost, p=0.18; and B−A within v2 is 3 gained
+against 5 lost, p=0.73. Neither crosses significance on 24 questions, so the honest statement is
+that **the adapter is not measurably better or worse than the base model closed-book, in either
+run** — not that v2's data made it worse. The ceiling did rise 15 → 20, which is a property of the
+training set and not an eval result.
 
-The cause is measurable in the training set, and it is the density scaling:
+What *is* directly observable is the shape of the failures. The adapter is not refusing: it
+answers all 24 and returns confident, plausible, incorrect figures — Article 43 for Article 24,
+60 hours for 48, 30 days for 240, Rs 10,000 for Rs 20,000. Those specific wrong answers trace to a
+specific defect in the training set, worth recording whether or not the aggregate moved:
 
 | Fact | Correct figure | In training answers | Competing figure | In training answers | v2 answered |
 |---|---|---|---|---|---|
@@ -249,23 +259,30 @@ The cause is measurable in the training set, and it is the density scaling:
 
 The handbook states both 48 (the weekly cap) and 60 (the cap including overtime) in different
 places, and both are correct in context. Asking for up to 20 pairs per page instead of a flat 10
-pulled in the secondary figures, and the adapter learned whichever number appeared more often.
-**Raising coverage raised interference faster than it raised recall** — 33% of a 21-question
-reachable set, against v1's 71% of 17.
+pulled in the secondary figures, and on these two questions the adapter returned whichever number
+appeared more often in training. **The dataset defect is real and fixable** — competing figures
+for the same fact, unweighted, with no de-duplication step — and it is a concrete thing to fix in
+a v3. It is *not* evidence that raising coverage lowered accuracy overall: that is the p=0.18
+comparison above, and it does not hold. Two questions are an illustration, not a trend.
 
 One of the seven losses is a scoring artifact: q13 answered "33%" against keys `33.33`/`one-third`,
 substantively right and literally unmatched. Call it 8/24 on substance.
 
-**Retrieval's lead widened to +14.** `only fine-tune solves: []` again, in both runs — there is
-still not one question the adapter answers that retrieval cannot. Arm C is byte-identical across
+**Retrieval's lead is the one result that clears significance comfortably: C−B is +14, 14 gained
+and 0 lost, p=0.0001.** Read it as the size of the gap in v2, not as a gap that grew — "widened
+from +9" would lean on the unestablished arm B drop. `only fine-tune solves: []` again, in both
+runs — there is still not one question the adapter answers that retrieval cannot. Arm C is byte-identical across
 v1 and v2 because better training data cannot help an arm that has no adapter, which is the point:
 every gain available here came from retrieval, and the fine-tune's two honest wins (refusal
 behaviour, and 12 output tokens vs 29) are not accuracy wins.
 
 **What v2 settles and what it does not.** It settles that v1's refusal collapse was a dataset
-artifact, not a property of fine-tuning: 76 pairs reversed it completely. It does not show that
-fine-tuning can be made competitive on fact recall — the opposite, on this corpus. And the refusal
-result needs reading per question rather than as one fraction: 26 of the 76 training refusals are
+artifact, not a property of fine-tuning: 76 pairs reversed it completely, and a 0/6 → 5/6
+behaviour flip is not a claim a 24-question accuracy set has to carry. It does **not** show that
+fine-tuning made fact recall worse — no closed-book comparison in either run reaches p<0.05 in
+either direction. What it shows on fact recall is an absence rather than a loss: across two runs
+and four arms, no arm that loads the adapter beats its no-adapter control by a margin this eval
+can detect. And the refusal result needs reading per question rather than as one fraction: 26 of the 76 training refusals are
 foreign-jurisdiction questions, the same *pattern* as three of the six tests.
 
 | Test | Category | Base (A) | B v1 | B v2 | D v2 |
@@ -285,6 +302,54 @@ not reliable.
 A wording bug to fix before any v3: one refusal template renders as "Its subject is this handbook."
 when an entry's scope phrase is itself "this handbook" — tautological, and 23 of the 76 pairs use
 that phrase.
+
+### Which of these differences are real
+
+Every arm answers the same 24 questions, so each pair is a paired binary comparison and the right
+test is exact McNemar on the discordant pairs. Only flips carry information: a question both arms
+get right says nothing about which is better. With all n flips in one direction the two-sided p is
+2 / 2**n, so **6 flips is the minimum that can reach p<0.05 here** — however large the gap in the
+accuracy column looks.
+
+| Comparison | Accuracy | Delta | Gained | Lost | p | Verdict |
+|---|---|---|---|---|---|---|
+| v1 B vs A — tuned vs base, closed book | 9 → 12/24 | +3 | 5 | 2 | 0.45 | noise |
+| v1 C vs B — retrieval vs fine-tune | 12 → 21/24 | +9 | 9 | 0 | **0.0039** | **real** |
+| v1 C vs A — retrieval vs base | 9 → 21/24 | +12 | 12 | 0 | **0.0005** | **real** |
+| v1 D vs C — adapter stacked on RAG | 21 → 19/24 | −2 | 0 | 2 | 0.50 | noise |
+| v2 B vs A | 9 → 7/24 | −2 | 3 | 5 | 0.73 | noise |
+| v2 C vs B | 7 → 21/24 | +14 | 14 | 0 | **0.0001** | **real** |
+| v2 C vs A | 9 → 21/24 | +12 | 12 | 0 | **0.0005** | **real** |
+| v2 D vs C | 21 → 20/24 | −1 | 0 | 1 | 1.00 | noise |
+| arm B, v1 → v2 — did the new dataset help? | 12 → 7/24 | −5 | 2 | 7 | 0.18 | not established |
+| arm A, v1 → v2 — control, no adapter | 9 → 9/24 | 0 | 0 | 0 | 1.00 | reproduced |
+| arm C, v1 → v2 — control, no adapter | 21 → 21/24 | 0 | 0 | 0 | 1.00 | reproduced |
+
+**Four comparisons survive, and all four say the same thing: retrieval beats the closed-book arms
+by a margin this eval can actually see.** Every fine-tuning comparison — both directions, both runs
+— sits in the noise. That includes the ones that read as decisive in the accuracy column, which is
+why each is now reported with its p attached instead of as a finding. An earlier draft of this
+README called B−A = −2 "net negative on facts" and D−C = −1 a cost of stacking; both are noise and
+both have been corrected.
+
+The out-of-scope refusal results are deliberately not in this table. Six questions cannot support
+a significance test, but 0/6 → 5/6 is a categorical change in behaviour rather than a shift in a
+rate, and its mechanism (76 refusal pairs added to training) is known rather than inferred. The
+same goes for median output length, 53 → 13 tokens, which is a distributional fact about every
+answer rather than a win on 24 scored ones.
+
+**This set is too small to settle the fine-tuning question, and that is the main limitation of the
+whole experiment.** With 15 questions the base model already fails, a retrieval gain has plenty of
+room to show; but to establish that a *fine-tune* helps or hurts closed-book, the discordant pairs
+have to reach 6 in one direction, and nothing here does. A larger eval would be the first thing to
+build before running a v3, not after.
+
+Reproduce every row:
+
+```bash
+python src/compare_arms.py --tag _v1 --vs-tag _v2
+python src/compare_arms.py --tag _v2 --vs-tag _v1
+```
 
 ### What this does not show
 
