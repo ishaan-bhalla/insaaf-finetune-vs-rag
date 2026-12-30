@@ -18,5 +18,8 @@
     91
   ],
   "split": "by page, so no page appears in both files",
-  "prompt_source": "eval_arms.closed_book_prompt (imported, not copied)"
+  "prompt_source": "eval_arms.closed_book_prompt (imported, not copied)",
+  "refusals": 0,
+  "refusal_categories": {},
+  "refusal_share_of_train": 0.0
 }

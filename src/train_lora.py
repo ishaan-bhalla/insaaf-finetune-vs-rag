@@ -47,9 +47,18 @@ def main() -> None:
     ap.add_argument("--max-seq-length", type=int, default=1024)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--dry-run", action="store_true", help="print the command and exit")
+    # v1's adapter and dataset are what every committed v1 number was measured on. v2 writes
+    # beside them, not over them, so the two runs stay independently re-evaluable.
+    ap.add_argument("--data", default=str(DATA), help="directory holding train.jsonl and valid.jsonl")
+    ap.add_argument("--adapter-path", default=str(ADAPTER))
+    ap.add_argument("--summary", default=str(SUMMARY))
+    ap.add_argument("--log", default=str(ROOT / "results" / "train.log"))
     args = ap.parse_args()
 
-    train_file = DATA / "train.jsonl"
+    adapter_dir = pathlib.Path(args.adapter_path)
+    summary_path = pathlib.Path(args.summary)
+
+    train_file = pathlib.Path(args.data) / "train.jsonl"
     if not train_file.exists():
         raise SystemExit(f"{train_file} missing - run src/build_dataset.py first")
     n_train = sum(1 for l in train_file.open() if l.strip())
@@ -57,12 +66,12 @@ def main() -> None:
     iters = int(steps_per_epoch * args.epochs)
 
     cmd = [sys.executable, "-m", "mlx_lm", "lora",
-           "--model", args.base, "--train", "--data", str(DATA),
+           "--model", args.base, "--train", "--data", str(args.data),
            "--fine-tune-type", "lora", "--num-layers", str(args.num_layers),
            "--batch-size", str(args.batch_size), "--iters", str(iters),
            "--learning-rate", str(args.learning_rate),
            "--max-seq-length", str(args.max_seq_length),
-           "--adapter-path", str(ADAPTER),
+           "--adapter-path", str(adapter_dir),
            # Validate every 50 steps, not once an epoch. At one eval per epoch the first run's
            # divergence was invisible for 25 minutes; at 50 it surfaces in about three.
            "--steps-per-report", "10", "--steps-per-eval", str(min(50, steps_per_epoch)),
@@ -79,8 +88,9 @@ def main() -> None:
     if args.dry_run:
         return
 
-    ADAPTER.mkdir(exist_ok=True)
-    log_path = ROOT / "results" / "train.log"
+    adapter_dir.mkdir(parents=True, exist_ok=True)
+    log_path = pathlib.Path(args.log)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     with log_path.open("w") as log:
         proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE,
@@ -97,15 +107,16 @@ def main() -> None:
     text = log_path.read_text()
     val = [{"iter": int(i), "val_loss": float(v)}
            for i, v in re.findall(r"Iter (\d+): Val loss ([\d.]+)", text)]
-    SUMMARY.parent.mkdir(exist_ok=True)
-    SUMMARY.write_text(json.dumps({
+    summary_path.parent.mkdir(exist_ok=True)
+    summary_path.write_text(json.dumps({
         "base": args.base, "method": "LoRA over a 4-bit quantised base (QLoRA), MLX on Apple Silicon",
         "train_pairs": n_train, "epochs": args.epochs, "iters": iters,
         "batch_size": args.batch_size, "learning_rate": args.learning_rate,
         "num_layers": args.num_layers, "mask_prompt": True, "seed": args.seed,
+        "data": args.data, "adapter_path": args.adapter_path,
         "wall_clock_minutes": round(minutes, 1), "val_loss_curve": val,
     }, indent=2))
-    print(f"\nadapter -> {ADAPTER.relative_to(ROOT)}/   summary -> {SUMMARY.relative_to(ROOT)}")
+    print(f"\nadapter -> {adapter_dir.relative_to(ROOT)}/   summary -> {summary_path.relative_to(ROOT)}")
     print(f"trained in {minutes:.1f} min; val loss {val[0]['val_loss'] if val else '?'} -> "
           f"{val[-1]['val_loss'] if val else '?'}")
 
