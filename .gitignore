@@ -5,3 +5,4 @@ adapter/
 *.gguf
 models/
 results/*.log
+adapter*/
