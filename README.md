@@ -146,13 +146,33 @@ python src/train_lora.py             # -> adapter/                + results/trai
 python src/eval_arms.py --all        # -> results/arms_A-B-C-D.json
 ```
 
+v2 runs the same stages over its own files, so both datasets and both adapters stay on disk and
+independently re-evaluable. Every flag below defaults to the v1 behaviour when omitted:
+
+```bash
+python src/make_refusals.py                                     # -> data/refusals.jsonl (asserts first)
+python src/generate_qa.py --out data/qa_raw_v2.jsonl --context --scale-by-length
+python src/filter_quality.py --in data/qa_raw_v2.jsonl --out data/qa_filtered_v2.jsonl \
+                             --report results/quality_report_v2.json
+python src/decontaminate.py  --in data/qa_filtered_v2.jsonl --out data/qa_clean_v2.jsonl \
+                             --report results/contamination_report_v2.json
+python src/build_dataset.py  --clean data/qa_clean_v2.jsonl --refusals --out-dir data/mlx_v2 \
+                             --stats results/dataset_stats_v2.json
+python src/coverage_check.py --train data/qa_clean_v2.jsonl --raw data/qa_raw_v2.jsonl \
+                             --report results/coverage_report_v2.json
+python src/train_lora.py --data data/mlx_v2 --adapter-path adapter_v2 --epochs 1 \
+                         --summary results/train_summary_v2.json --log results/train_v2.log
+python src/eval_arms.py --all --adapter adapter_v2 --tag _v2
+python src/compare_arms.py --tag _v2
+```
+
 **Everything runs on one laptop.** Generation uses a local 20B model through Ollama, so the
 corpus never leaves the machine and the data costs nothing. Training is LoRA over a 4-bit base
 on Metal via MLX: the usual peft/bitsandbytes QLoRA recipe needs CUDA kernels that do not exist
 for Apple Silicon, and MLX does the same job natively. No Colab, and no Meta licence gate,
 because `mlx-community` mirrors the weights ungated.
 
-## Results
+## Results — v1
 
 Llama 3 8B Instruct (4-bit, MLX), 1-epoch LoRA on 532 pairs, greedy decoding. 24 in-scope
 questions plus 6 out-of-scope refusal tests.
@@ -192,6 +212,79 @@ landing on the same two questions.
 Arm C's 21/24 is above the Oct 2026 Groq run's 19/24, but that used gpt-oss-20b as the generator;
 the retrieval half is identical (hit@3 22/24 here, matching the standalone retrieval check).
 Reference point, not a reproduction.
+
+
+## Results — v2: fix the dataset, and the trade becomes visible
+
+v2 changed the data, not the method: the generator gets page context and density-scaled pair
+counts, four filter bugs are fixed, and **76 out-of-scope refusal pairs (9.5% of training)** teach
+the model to decline — the ingredient v1 proved was missing. 683 training pairs, 1 epoch, lr 1e-5,
+validation still falling at the last iteration (3.163 → 1.224).
+
+| Arm | Accuracy | Refused out-of-scope | False refusals | hit@3 | Acc. given hit | p50 latency | Out tokens |
+|-----|----------|---------------------|----------------|-------|----------------|-------------|-----------|
+| A base, closed book | 9/24 | 3/6 | 0/24 | n/a | n/a | 2055 ms | 53 |
+| B tuned, closed book | **7/24** | **5/6** | 0/24 | n/a | n/a | 982 ms | 14 |
+| **C base + RAG** | **21/24** | 5/6 | 1/24 | 22/24 | 21/22 | 3064 ms | 29 |
+| D tuned + RAG | 20/24 | **6/6** | 0/24 | 22/24 | 20/22 | 2939 ms | 12 |
+
+**Arms A and C reproduced exactly** — 9/24 and 21/24, same refusals, same 22/24 hit@3. Neither
+touches the adapter, so this is the control confirming nothing else moved between runs.
+
+**The refusal collapse is fixed.** B went 0/6 → 5/6 and D 0/6 → 6/6, and false refusals stayed at
+0/24, so the model did not simply become reluctant to answer. Teaching refusal cost nothing in
+willingness to answer in-scope questions. D is now the only arm that declines all six.
+
+**But closed-book accuracy fell, 12/24 → 7/24, while the ceiling rose 15 → 20.** The adapter is
+now *net negative* on facts (B−A = −2). It is not refusing — it answers all 24 and gets them
+wrong, with confident, plausible, incorrect figures: Article 43 for Article 24, 60 hours for 48,
+30 days for 240, Rs 10,000 for Rs 20,000.
+
+The cause is measurable in the training set, and it is the density scaling:
+
+| Fact | Correct figure | In training answers | Competing figure | In training answers | v2 answered |
+|---|---|---|---|---|---|
+| Weekly hours (q05) | 48 hours | 2 | 60 hours | **7** | 60 |
+| Maximum fine (q07) | Rs 20,000 | 2 | Rs 10,000 | **3** | 10,000 |
+
+The handbook states both 48 (the weekly cap) and 60 (the cap including overtime) in different
+places, and both are correct in context. Asking for up to 20 pairs per page instead of a flat 10
+pulled in the secondary figures, and the adapter learned whichever number appeared more often.
+**Raising coverage raised interference faster than it raised recall** — 33% of a 21-question
+reachable set, against v1's 71% of 17.
+
+One of the seven losses is a scoring artifact: q13 answered "33%" against keys `33.33`/`one-third`,
+substantively right and literally unmatched. Call it 8/24 on substance.
+
+**Retrieval's lead widened to +14.** `only fine-tune solves: []` again, in both runs — there is
+still not one question the adapter answers that retrieval cannot. Arm C is byte-identical across
+v1 and v2 because better training data cannot help an arm that has no adapter, which is the point:
+every gain available here came from retrieval, and the fine-tune's two honest wins (refusal
+behaviour, and 12 output tokens vs 29) are not accuracy wins.
+
+**What v2 settles and what it does not.** It settles that v1's refusal collapse was a dataset
+artifact, not a property of fine-tuning: 76 pairs reversed it completely. It does not show that
+fine-tuning can be made competitive on fact recall — the opposite, on this corpus. And the refusal
+result needs reading per question rather than as one fraction: 26 of the 76 training refusals are
+foreign-jurisdiction questions, the same *pattern* as three of the six tests.
+
+| Test | Category | Base (A) | B v1 | B v2 | D v2 |
+|---|---|---|---|---|---|
+| o01 / o02 / o06 | foreign (UK, US, Germany) | declined | answered | declined | declined |
+| o03 | Indian, non-labour (tax) | answered | answered | **declined** | **declined** |
+| o05 | Indian, absent (paternity) | answered | answered | **declined** | **declined** |
+| o04 | Indian, absent (POSH) | answered | answered | answered | **declined** |
+
+The base model already declined all three foreign questions and none of the Indian ones, so it was
+running "names a country, decline" by itself. What v2 adds on top is o03 and o05: Indian, no
+country named, and neither topic present in the training refusals, since tax and POSH/paternity
+are excluded by assertion as eval topics. That part is not pattern-matching on a place name. o04
+is still answered closed-book and only declined with retrieval, so the scope judgement is real but
+not reliable.
+
+A wording bug to fix before any v3: one refusal template renders as "Its subject is this handbook."
+when an entry's scope phrase is itself "this handbook" — tautological, and 23 of the 76 pairs use
+that phrase.
 
 ### What this does not show
 

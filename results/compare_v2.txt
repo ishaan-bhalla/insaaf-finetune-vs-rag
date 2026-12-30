@@ -1,0 +1,33 @@
+(ceiling from coverage_report_v2.json)
+arm  what                                 score
+A    base, closed book (control)           9/24
+B    tuned, closed book                    7/24
+C    base + RAG                           21/24
+D    tuned + RAG                          20/24
+
+arm B reachable set        : 21/24  (training coverage 20 union pretrained 9)
+arm B achieved             : 7/24  = 33% of what it could reach
+fine-tune contribution B-A : -2
+  gained : ['q16', 'q18', 'q19']
+  LOST   : ['q02', 'q05', 'q06', 'q11', 'q23']   <- base knew these, the adapter broke them
+  correct but not in the reachable set: ['q16']  <- coverage matcher is conservative, or a lucky guess
+
+RAG: fine-tune contribution D-C : -1
+  gained : []
+  LOST   : ['q12']
+
+retrieval vs fine-tune (C-B)    : +14
+  only RAG solves      : ['q02', 'q03', 'q04', 'q05', 'q06', 'q07', 'q08', 'q10', 'q11', 'q13', 'q14', 'q15', 'q23', 'q24']
+  only fine-tune solves: []
+  neither solves       : ['q09', 'q20', 'q21']
+
+out-of-scope refusals (correct = declined to answer):
+  arm A: 3/6
+  arm B: 5/6
+  arm C: 5/6
+  arm D: 6/6
+  The adapter declines MORE than the base model (3/6 -> 5/6). Refusal pairs
+  in the training set restored the behaviour v1 destroyed; check false_refusals in the
+  arm summaries to confirm it did not simply become reluctant to answer anything.
+q20: correct in no arm   (fact removed from training by decontamination)
+q21: correct in no arm   (fact removed from training by decontamination)

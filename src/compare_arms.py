@@ -36,11 +36,19 @@ def correct_ids(arm: dict) -> set[str]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="_v1")
+    ap.add_argument("--coverage", default=None,
+                    help="coverage report to read the ceiling from; defaults to the one matching --tag. "
+                         "Reading v1's report while scoring v2 silently prints the wrong ceiling.")
     args = ap.parse_args()
 
     path = ROOT / "results" / f"arms_A-B-C-D{args.tag}.json"
     arms = json.loads(path.read_text())
-    cov = json.loads((ROOT / "results" / "coverage_report.json").read_text())
+    cov_path = pathlib.Path(args.coverage) if args.coverage else None
+    if cov_path is None:
+        tagged = ROOT / "results" / f"coverage_report{args.tag}.json"
+        cov_path = tagged if tagged.exists() else ROOT / "results" / "coverage_report.json"
+    print(f"(ceiling from {cov_path.name})")
+    cov = json.loads(cov_path.read_text())
 
     ok = {a: correct_ids(arms[a]) for a in ("A", "B", "C", "D") if a in arms}
     n = cov["in_scope_questions"]
@@ -88,10 +96,18 @@ def main() -> None:
         good = sum(bool(r["correct"]) for r in rows)
         note = "  <- answers every out-of-scope question" if good == 0 else ""
         print(f"  arm {a}: {good}/{len(rows)}{note}")
-    print("  Every training pair maps a question to a confident answer and none teaches declining,")
-    print("  so the adapter learns an unconditional answer reflex and overwrites the base model's")
-    print("  'I could not find that in the handbook'. For a legal assistant that is worse than the")
-    print("  few facts it gains.")
+    # This paragraph was hardcoded to v1's conclusion. Once refusal pairs exist in the training
+    # set it is simply untrue, and a stale explanation next to fresh numbers is worse than none.
+    a_oos = sum(bool(r["correct"]) for r in arms.get("A", {}).get("rows", []) if r["id"].startswith("o"))
+    b_oos = sum(bool(r["correct"]) for r in arms.get("B", {}).get("rows", []) if r["id"].startswith("o"))
+    if b_oos < a_oos:
+        print("  The adapter declines LESS than the base model it started from. No training pair")
+        print("  teaches declining, so it learned an unconditional answer reflex. For a legal")
+        print("  assistant that is worse than the few facts it gains.")
+    elif b_oos > a_oos:
+        print(f"  The adapter declines MORE than the base model ({a_oos}/6 -> {b_oos}/6). Refusal pairs")
+        print("  in the training set restored the behaviour v1 destroyed; check false_refusals in the")
+        print("  arm summaries to confirm it did not simply become reluctant to answer anything.")
 
     for q in ("q20", "q21"):
         where = [a for a in ("A", "B", "C", "D") if a in ok and q in ok[a]]

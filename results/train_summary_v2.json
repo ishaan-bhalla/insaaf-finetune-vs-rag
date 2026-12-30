@@ -1,0 +1,42 @@
+{
+  "base": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+  "method": "LoRA over a 4-bit quantised base (QLoRA), MLX on Apple Silicon",
+  "train_pairs": 683,
+  "epochs": 1.0,
+  "iters": 170,
+  "batch_size": 4,
+  "learning_rate": 1e-05,
+  "num_layers": -1,
+  "mask_prompt": true,
+  "seed": 2026,
+  "data": "data/mlx_v2",
+  "adapter_path": "adapter_v2",
+  "wall_clock_minutes": 23.5,
+  "val_loss_curve": [
+    {
+      "iter": 1,
+      "val_loss": 3.163
+    },
+    {
+      "iter": 50,
+      "val_loss": 1.275
+    },
+    {
+      "iter": 100,
+      "val_loss": 1.248
+    },
+    {
+      "iter": 150,
+      "val_loss": 1.232
+    },
+    {
+      "iter": 170,
+      "val_loss": 1.224
+    }
+  ],
+  "best_val": {
+    "iter": 170,
+    "val_loss": 1.224
+  },
+  "note": "val still falling at the final iteration, so 1 epoch is if anything under-trained; v1 bottomed at iter 100 and rose after, which is why v2 stops at 1 epoch"
+}
