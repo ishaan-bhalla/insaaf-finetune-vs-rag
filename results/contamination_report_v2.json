@@ -1,0 +1,94 @@
+{
+  "threshold": 0.85,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "pairs_generated": 731,
+  "pairs_dropped_as_near_duplicate": 9,
+  "pairs_kept": 722,
+  "similarity_percentiles_kept": {
+    "p50": 0.4979,
+    "p90": 0.6562,
+    "p99": 0.77
+  },
+  "max_similarity_kept": 0.8485,
+  "kept_pairs_on_an_eval_gold_page": 274,
+  "kept_pairs_on_an_eval_gold_page_note": "Kept deliberately. The eval asks about facts on these pages, and a fine-tune that never saw them could not answer closed-book at all, which would make arm B meaningless. Question-level duplicates are what was removed.",
+  "eval_gold_pages": [
+    6,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    27,
+    28,
+    32,
+    33,
+    38,
+    43,
+    44,
+    47,
+    48,
+    49,
+    50,
+    53,
+    55,
+    56,
+    58,
+    59,
+    60,
+    71,
+    74,
+    75,
+    86,
+    88,
+    89
+  ],
+  "dropped_examples": [
+    {
+      "question": "How much rehabilitation grant is provided to each bonded labourer?",
+      "nearest_eval_id": "q08",
+      "similarity": 0.938
+    },
+    {
+      "question": "To whom are the powers of the Labour Commissioner delegated in SEZs?",
+      "nearest_eval_id": "q22",
+      "similarity": 0.9289
+    },
+    {
+      "question": "What was the wage ceiling for employees to be covered under the ESI Act before 1st April 2004?",
+      "nearest_eval_id": "q15",
+      "similarity": 0.9228
+    },
+    {
+      "question": "How many registers must an establishment employing fewer than 10 persons maintain?",
+      "nearest_eval_id": "q21",
+      "similarity": 0.9153
+    },
+    {
+      "question": "What is the maximum number of hours a worker can be employed in a week?",
+      "nearest_eval_id": "q05",
+      "similarity": 0.9142
+    },
+    {
+      "question": "What is the employer contribution rate to the ESIC fund?",
+      "nearest_eval_id": "q16",
+      "similarity": 0.877
+    },
+    {
+      "question": "How much gratuity is an employee entitled to for each year of completed service?",
+      "nearest_eval_id": "q17",
+      "similarity": 0.863
+    },
+    {
+      "question": "What is the minimum number of workers for a factory not using power to be covered by the Act?",
+      "nearest_eval_id": "q04",
+      "similarity": 0.8518
+    },
+    {
+      "question": "In the first five accounting years after establishment, when is bonus payable?",
+      "nearest_eval_id": "q18",
+      "similarity": 0.8508
+    }
+  ]
+}

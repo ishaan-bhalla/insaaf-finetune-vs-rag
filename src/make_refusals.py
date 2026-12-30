@@ -91,6 +91,14 @@ FOREIGN = [
     ("What are the rules on collective bargaining registration in Ireland?", SCOPE),
     ("How is unfair dismissal compensation capped in New Zealand?", SCOPE),
     ("What is the retirement age for private-sector workers in Malaysia?", SCOPE),
+    ("What is the maximum weekly working time under the EU Working Time Directive?", SCOPE),
+    ("How much is the minimum wage per hour in Poland?", SCOPE),
+    ("What are the rules for terminating an employee during probation in the Philippines?", SCOPE),
+    ("How many public holidays are workers entitled to in Spain?", SCOPE),
+    ("What does Mexican law require for profit sharing with employees?", SCOPE),
+    ("How long is the statutory notice period in Sweden for a redundancy?", SCOPE),
+    ("What is the overtime premium rate under South Korean labour law?", SCOPE),
+    ("Are zero-hours contracts lawful in Italy?", SCOPE),
 ]
 
 INDIAN_OTHER_LAW = [
@@ -118,6 +126,18 @@ INDIAN_OTHER_LAW = [
      "labour and employment law, not environmental law"),
     ("What relief can a consumer claim before a District Consumer Disputes Redressal Commission?",
      "labour and employment law, not consumer protection"),
+    ("What is the rate of stamp duty on a share transfer in India?",
+     "labour and employment law, not stamp duty"),
+    ("Who may file a petition under the Hindu Marriage Act?",
+     "labour and employment law, not family law"),
+    ("What is the procedure for anticipatory bail in India?",
+     "labour and employment law, not criminal procedure"),
+    ("How is a partnership firm registered in India?",
+     "labour and employment law, not partnership law"),
+    ("What are the FDI limits for the insurance sector in India?",
+     "labour and employment law, not foreign investment policy"),
+    ("Which tribunal hears appeals against a competition law penalty in India?",
+     "labour and employment law, not competition law"),
 ]
 
 # The category that needs a real scope judgement: Indian, labour-adjacent, and verified absent
@@ -151,6 +171,22 @@ INDIAN_ABSENT = [
      "this handbook"),
     ("Are unpaid internships lawful in India?", "this handbook"),
     ("What is the statutory position on moonlighting by Indian employees?", "this handbook"),
+    ("What must an Indian employer do to comply with a transgender employee's right to a workplace grievance officer?",
+     "this handbook"),
+    ("Are Indian employers required to publish a gender pay gap report?",
+     "this handbook, which does not deal with pay gap reporting"),
+    ("What is the statutory entitlement to menstrual leave in India?",
+     "this handbook"),
+    ("How many hours of annual training must an Indian employer provide a safety officer?",
+     "this handbook"),
+    ("What notice is required to change an employee's place of work to another city in India?",
+     "this handbook"),
+    ("Does Indian law cap the non-compete period in an employment contract?",
+     "this handbook, which does not deal with restrictive covenants"),
+    ("What are the rules on garnishing an employee's salary for a personal loan default in India?",
+     "this handbook"),
+    ("Is an employer in India liable for an accident during an employee's commute from home?",
+     "this handbook"),
 ]
 
 OFF_DOMAIN = [
@@ -160,6 +196,9 @@ OFF_DOMAIN = [
     ("Who won the 2019 Cricket World Cup?", SCOPE),
     ("What is the boiling point of water at sea level?", SCOPE),
     ("How long should I cook basmati rice?", SCOPE),
+    ("What is the exchange rate between the rupee and the dollar today?", SCOPE),
+    ("Can you summarise the plot of Hamlet?", SCOPE),
+    ("What is the fastest route from Delhi to Jaipur by road?", SCOPE),
 ]
 
 CATEGORIES = {"foreign_jurisdiction": FOREIGN, "indian_other_law": INDIAN_OTHER_LAW,

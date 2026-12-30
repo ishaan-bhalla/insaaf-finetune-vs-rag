@@ -1,0 +1,30 @@
+{
+  "seed": 2026,
+  "train_pairs": 683,
+  "val_pairs": 115,
+  "train_pages": 77,
+  "val_pages": [
+    15,
+    17,
+    36,
+    48,
+    61,
+    72,
+    73,
+    79,
+    81,
+    84,
+    87,
+    90
+  ],
+  "split": "by page, so no page appears in both files",
+  "prompt_source": "eval_arms.closed_book_prompt (imported, not copied)",
+  "refusals": 76,
+  "refusal_categories": {
+    "indian_absent": 23,
+    "off_domain": 9,
+    "foreign_jurisdiction": 26,
+    "indian_other_law": 18
+  },
+  "refusal_share_of_train": 0.095
+}

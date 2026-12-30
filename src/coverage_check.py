@@ -67,9 +67,16 @@ def load(path: pathlib.Path) -> list[dict]:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--train", default=str(TRAIN), help="decontaminated pairs the adapter will see")
+    ap.add_argument("--raw", default=str(RAW), help="pre-filter pairs, to attribute each miss to the rule that caused it")
+    ap.add_argument("--report", default=str(REPORT))
+    args = ap.parse_args()
+
     ev = load(EVAL)
-    train = load(TRAIN)
-    raw = load(RAW)
+    train = load(pathlib.Path(args.train))
+    raw = load(pathlib.Path(args.raw))
 
     by_page: dict[int, list[str]] = {}
     for x in train:
@@ -121,14 +128,14 @@ def main() -> None:
         ),
         "per_question": rows,
     }
-    REPORT.write_text(json.dumps(report, indent=2))
+    pathlib.Path(args.report).write_text(json.dumps(report, indent=2))
 
     print(f"in-scope eval questions         : {n}  (+{len(refusal)} refusal tests, not counted)")
     print(f"fact in training, on gold page  : {cov_gold}/{n}")
     print(f"fact in training, anywhere      : {cov_any}/{n}   <- arm B ceiling")
     print(f"no coverage at all              : {len(missing)}  {missing}")
     print(f"generated then filtered out     : {len(lost)}  {lost}")
-    print(f"-> {REPORT.relative_to(ROOT)}")
+    print(f"-> {args.report}")
 
 
 if __name__ == "__main__":

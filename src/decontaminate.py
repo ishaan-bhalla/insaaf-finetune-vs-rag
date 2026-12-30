@@ -38,16 +38,30 @@ def embed(texts: list[str]) -> np.ndarray:
     return np.asarray(vecs, dtype=np.float32)
 
 
+def rel(path: pathlib.Path) -> str:
+    """Display path. A --out given as a relative path is not under ROOT, so relative_to()
+    raises - which crashed the run AFTER both files were already written."""
+    try:
+        return str(pathlib.Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    # v2 runs the same stages over its own files; defaults keep the v1 invocation unchanged.
+    ap.add_argument("--in", dest="inp", default=str(RAW), help="QUALITY-FILTERED pairs, not qa_raw - keep the stages chained")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--report", default=str(REPORT))
     ap.add_argument("--threshold", type=float, default=0.85,
                     help="drop a training question whose cosine similarity to any eval question is above this")
     args = ap.parse_args()
 
-    train = [json.loads(l) for l in RAW.open() if l.strip()]
+    raw_path = pathlib.Path(args.inp)
+    train = [json.loads(l) for l in raw_path.open() if l.strip()]
     evals = [json.loads(l) for l in EVAL.open() if l.strip()]
     if not train:
-        raise SystemExit(f"{RAW} is empty - run generate_qa.py first")
+        raise SystemExit(f"{raw_path} is empty - run generate_qa.py first")
 
     tv, ev = embed([t["question"] for t in train]), embed([e["question"] for e in evals])
     sim = tv @ ev.T                       # both normalised, so this is cosine similarity
@@ -60,7 +74,8 @@ def main() -> None:
         row = {**row, "max_eval_similarity": round(float(score), 4), "nearest_eval_id": evals[j]["id"]}
         (dropped if score > args.threshold else kept).append(row)
 
-    with OUT.open("w") as f:
+    out_path, report_path = pathlib.Path(args.out), pathlib.Path(args.report)
+    with out_path.open("w") as f:
         for row in kept:
             f.write(json.dumps(row) + "\n")
 
@@ -89,13 +104,13 @@ def main() -> None:
             for r in sorted(dropped, key=lambda r: -r["max_eval_similarity"])[:15]
         ],
     }
-    REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2))
+    report_path.parent.mkdir(exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2))
 
     print(f"generated {len(train)}  dropped {len(dropped)}  kept {len(kept)}")
     print(f"max similarity among kept pairs: {report['max_similarity_kept']}")
     print(f"kept pairs sitting on an eval gold page: {on_gold} (kept on purpose, see report)")
-    print(f"-> {OUT.relative_to(ROOT)} and {REPORT.relative_to(ROOT)}")
+    print(f"-> {rel(out_path)} and {rel(report_path)}")
 
 
 if __name__ == "__main__":

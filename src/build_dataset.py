@@ -35,6 +35,15 @@ VAL = MLX_DIR / "valid.jsonl"
 STATS = ROOT / "results" / "dataset_stats.json"
 
 
+
+def rel(path) -> str:
+    """Display path; a relative --out-dir is not under ROOT, so relative_to() raises."""
+    try:
+        return str(pathlib.Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--val-pages", type=int, default=12, help="how many whole pages to hold out")
@@ -116,7 +125,7 @@ def main() -> None:
               f" = {stats['refusal_share_of_train']:.1%} of train: {refusal_counts}")
     print(f"train {len(train)} pairs over {stats['train_pages']} pages")
     print(f"val   {len(val)} pairs over {len(val_pages)} pages: {sorted(val_pages)}")
-    print(f"-> {train_path.relative_to(ROOT)}, {val_path.relative_to(ROOT)}, {stats_path.relative_to(ROOT)}")
+    print(f"-> {rel(train_path)}, {rel(val_path)}, {rel(stats_path)}")
 
 
 if __name__ == "__main__":

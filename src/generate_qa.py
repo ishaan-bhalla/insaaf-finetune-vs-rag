@@ -33,7 +33,9 @@ Write {n} question-and-answer pairs that are answerable from the PAGE TEXT below
 Rules:
 - The answer must be stated on this page. Never add outside legal knowledge, even if you know it.
 - Quote the specific figure, section number, article number or name where the page gives one.
-- Questions must stand alone. Never write "this page", "the above", "the passage" or "according to the text".
+- Questions must stand alone. Never write "this page", "the above", "the passage", "according to the text",
+  or refer to a list position such as "listed as number 12" - a reader of the question alone has no list.
+{context_rule}
 - Vary the form: what/which/how many/how much/who/when, and a few that ask to explain a provision.
 - Answers are one or two sentences, in plain words. No preamble.
 - If the page is a table of contents, a header page or has fewer than two real facts, return fewer pairs, or none.
@@ -46,6 +48,17 @@ PAGE TEXT (page {page}):
 {text}
 \"\"\"
 """
+
+
+# Without this, the CONTEXT line is worse than useless. The rules above tell the model to use the
+# page text "and nothing else" and to "never add outside legal knowledge", so an injected heading
+# reads as precisely the outside knowledge it was just forbidden to touch - and the first v2 run
+# confirmed it: state naming on pages 76-86 was 21% with context and 21% without, unattributed
+# "this Act" questions moved 13.4% -> 12.3%. The hint has to be declared part of the page.
+CONTEXT_RULE = """- The CONTEXT line above the page text is part of this page's own heading, carried over from an
+  earlier page of the same table. Treat it as page text, not as outside knowledge, and USE it:
+  name the state the provision belongs to, and name the statute in full instead of writing
+  "this Act", "the Act", "this Section" or "the Scheme"."""
 
 
 def ask(model: str, prompt: str, timeout: float) -> dict:
@@ -139,7 +152,8 @@ def main() -> None:
             hint = ctx.get(p["page"], "")
             if hint:
                 text = f"[CONTEXT: {hint}]\n\n{text}"
-            prompt = PROMPT.format(n=n, page=p["page"], text=text)
+            prompt = PROMPT.format(n=n, page=p["page"], text=text,
+                                   context_rule=CONTEXT_RULE if hint else "")
             started = time.perf_counter()
             try:
                 data = ask(args.model, prompt, args.timeout)

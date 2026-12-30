@@ -42,7 +42,7 @@ def content_words(text: str) -> set[str]:
 # explicit negation like "No court fee is payable." - and is kept however short it is.
 SPECIFIC = re.compile(
     r"""(?xi)
-      \b(article|section|rule|schedule|form|clause)\s*\.?\s*\d          # Article 24, Section 25(K)
+      \b(article|section|rule|schedule|form|clause|entry|item|para|paragraph)\s*(no\.?\s*)?\d          # Article 24, Section 25(K)
     | \brs\.?\s*\d | \b\d+\s*(crore|lakh|rupee)                          # Rs.150 crores
     | \d+\s*(%|per\s?cent)                                              # 3%
     | \b\d+\s*(day|week|month|year|hour|worker|employee|person|register|time)s?\b
@@ -67,6 +67,34 @@ def is_stub(answer: str, min_chars: int) -> bool:
     return not SPECIFIC.search(answer)
 
 
+# A question that points at the document instead of asking a fact. Three kinds, all useless as
+# training data and all present in v1's set (47 pairs, 5.7%, which did reach the adapter):
+#   "Which acts are listed under Part 2 of the table of contents?"  - asks about layout
+#   "How is labour welfare work described on this page?"            - no antecedent at inference
+#   "Name the statutes in scope mentioned in the context."          - asks about the GENERATOR's
+#     own injected CONTEXT heading, which does not exist when the model is actually queried.
+# The last kind only appears once --context is on, so this rule and that flag ship together.
+META_QUESTION = re.compile(
+    r"""(?xi)
+      \b(?:the|this)\s+(?:context|page|passage|text|list|table|document|handbook|chapter)\b
+    | \blisted\s+(?:as\s+number|under)\b
+    | \bnumber\s+\d+\s+in\s+the\b
+    | \btable\s+of\s+contents\b
+    | \bmentioned\s+(?:above|in\s+the\s+context)\b
+    | \bin\s+scope\s+(?:on|in)\b
+    """
+)
+
+
+def rel(path: pathlib.Path) -> str:
+    """Display path. A --out given as a relative path is not under ROOT, so relative_to()
+    raises - which crashed the run AFTER both files were already written."""
+    try:
+        return str(pathlib.Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def containment(answer: str, question: str) -> float:
     """Share of the answer's content words that already appear in the question.
     1.0 means the answer introduced no word the question did not already contain."""
@@ -76,20 +104,27 @@ def containment(answer: str, question: str) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    # v2 runs the same stages over its own files; defaults keep the v1 invocation unchanged.
+    ap.add_argument("--in", dest="inp", default=str(RAW), help="generated pairs to filter")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--report", default=str(REPORT))
     ap.add_argument("--max-containment", type=float, default=0.80)
     ap.add_argument("--max-similarity", type=float, default=0.92,
                     help="cosine above which two training questions count as the same question")
     ap.add_argument("--min-answer-chars", type=int, default=25)
     args = ap.parse_args()
 
-    rows = [json.loads(l) for l in RAW.open() if l.strip()]
+    raw_path = pathlib.Path(args.inp)
+    rows = [json.loads(l) for l in raw_path.open() if l.strip()]
     if not rows:
-        raise SystemExit(f"{RAW} is empty - run generate_qa.py first")
+        raise SystemExit(f"{raw_path} is empty - run generate_qa.py first")
 
     reasons: dict[str, str] = {}
     for i, r in enumerate(rows):
         if is_stub(r["answer"], args.min_answer_chars):
             reasons[str(i)] = "stub_answer"
+        elif META_QUESTION.search(r["question"]):
+            reasons[str(i)] = "meta_question"
         elif containment(r["answer"], r["question"]) > args.max_containment:
             reasons[str(i)] = "circular"
 
@@ -101,17 +136,29 @@ def main() -> None:
                                                         show_progress_bar=False), dtype=np.float32)
     sim = vecs @ vecs.T
     np.fill_diagonal(sim, 0.0)
+    # First-wins clustering drops whichever near-duplicate happens to come second, and that lost
+    # the ONLY pair carrying the ESI employer rate in v2: "What is the employer contribution rate
+    # to the ESIC fund?" -> "4.75% of total wage bill" was discarded in favour of an earlier
+    # sibling that never states the figure. Keep the most specific member instead: a pair whose
+    # answer names a number or a statute beats one that paraphrases around it.
     dropped_dupe = set()
     for a in range(len(survivors)):
         if survivors[a] in dropped_dupe:
             continue
-        for b in np.where(sim[a] > args.max_similarity)[0]:
-            if b > a:
-                dropped_dupe.add(survivors[b])
-                reasons[str(survivors[b])] = "near_duplicate_question"
+        cluster = [survivors[a]] + [survivors[b] for b in np.where(sim[a] > args.max_similarity)[0]
+                                    if b > a and survivors[b] not in dropped_dupe]
+        if len(cluster) == 1:
+            continue
+        keep = max(cluster, key=lambda i: (bool(SPECIFIC.search(rows[i]["answer"])),
+                                           len(rows[i]["answer"])))
+        for i in cluster:
+            if i != keep:
+                dropped_dupe.add(i)
+                reasons[str(i)] = "near_duplicate_question"
 
     kept = [r for i, r in enumerate(rows) if str(i) not in reasons]
-    with OUT.open("w") as f:
+    out_path, report_path = pathlib.Path(args.out), pathlib.Path(args.report)
+    with out_path.open("w") as f:
         for r in kept:
             f.write(json.dumps(r) + "\n")
 
@@ -133,11 +180,11 @@ def main() -> None:
             for i in sorted(int(k) for k in reasons)[:12]
         ],
     }
-    REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2))
+    report_path.parent.mkdir(exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2))
     print(f"in {len(rows)}  kept {len(kept)}  dropped {len(reasons)} {by_reason}")
     print(f"pages covered {len(pages)}, pairs/page median {report['pairs_per_page']['median']}")
-    print(f"-> {OUT.relative_to(ROOT)} and {REPORT.relative_to(ROOT)}")
+    print(f"-> {rel(out_path)} and {rel(report_path)}")
 
 
 if __name__ == "__main__":
