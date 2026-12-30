@@ -2,7 +2,7 @@
   "A": {
     "summary": {
       "arm": "A",
-      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "base_model": "models/llama3-8b-4bit",
       "adapter": null,
       "retrieval": false,
       "top_k": null,
@@ -433,7 +433,7 @@
   "B": {
     "summary": {
       "arm": "B",
-      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "base_model": "models/llama3-8b-4bit",
       "adapter": "adapter_epoch1",
       "retrieval": false,
       "top_k": null,
@@ -864,7 +864,7 @@
   "C": {
     "summary": {
       "arm": "C",
-      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "base_model": "models/llama3-8b-4bit",
       "adapter": null,
       "retrieval": true,
       "top_k": 3,
@@ -1398,7 +1398,7 @@
   "D": {
     "summary": {
       "arm": "D",
-      "base_model": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+      "base_model": "models/llama3-8b-4bit",
       "adapter": "adapter_epoch1",
       "retrieval": true,
       "top_k": 3,

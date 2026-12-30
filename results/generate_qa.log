@@ -21,12 +21,12 @@ p 18: 10/10 pairs   57.0s
 p 25: 10/10 pairs   42.4s
 p 26:  9/10 pairs  133.5s
 Traceback (most recent call last):
-  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 131, in <module>
+  File "src/generate_qa.py", line 131, in <module>
     main()
-  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 116, in main
+  File "src/generate_qa.py", line 116, in main
     pairs = [q for q in data.get("pairs", []) if valid(q, p["text"])]
                                                  ^^^^^^^^^^^^^^^^^^^
-  File "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/src/generate_qa.py", line 70, in valid
+  File "src/generate_qa.py", line 70, in valid
     q, a = pair.get("question", ""), pair.get("answer", "")
            ^^^^^^^^
 AttributeError: 'str' object has no attribute 'get'

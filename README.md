@@ -8,6 +8,69 @@ The corpus and the 30-question eval set come from **Insaaf Insight**, a B.Tech g
 University). This repo is a **solo follow-up experiment** built on that project's corpus and
 evaluation harness, kept separate so the attribution stays clean.
 
+## The answer, up front
+
+| Arm | Accuracy |
+|---|---|
+| **C — retrieval, no fine-tune** | **21/24** |
+| B — fine-tune, no retrieval | 7/24 |
+
+**Retrieval wins by 14 questions with no regressions, exact McNemar p=0.0001.** Across both
+training runs there is not one question the fine-tune answers that retrieval cannot
+(`only fine-tune solves: []`).
+
+Every closed-book fine-tuning difference, in both directions and both runs, is
+indistinguishable from noise on this eval set. Four claims in an earlier draft of this README
+were noise; they are corrected with their p-values in
+[Which of these differences are real](#which-of-these-differences-are-real).
+
+The fine-tune did win two things, neither of them accuracy: **refusal behaviour**, once 76
+refusal examples were added to training (out-of-scope questions declined went 0/6 to 5/6), and
+**brevity** (12 median output tokens against 29).
+
+## What it runs on
+
+One Apple Silicon laptop. No cloud, no API keys, no paid inference, and the corpus never leaves
+the machine.
+
+| | |
+|---|---|
+| Question generation | `gpt-oss:20b` through local Ollama |
+| Base model | Llama 3 8B Instruct, 4-bit, from `mlx-community` (no Meta licence gate) |
+| Training | LoRA over the 4-bit base via `mlx_lm` — 683 pairs, 1 epoch, 170 iters, **23.5 min** |
+| Retrieval | FAISS + all-MiniLM-L6-v2, 1000/200 chunking, k=3 |
+| Disk | ~5 GB for the base model, 80 MB per adapter |
+
+`bitsandbytes` 4-bit QLoRA needs CUDA kernels that do not exist for Apple Silicon; MLX does the
+same job natively, which is why the recipe looks unusual.
+
+```bash
+pip install -r requirements.txt
+ollama pull gpt-oss:20b
+./src/fetch_model.sh
+```
+
+`pypdf` is pinned rather than floated, and that is not fussiness: 6.2.0 and 7.4.2 extract this
+PDF differently (264 vs 262 chunks), which moves retrieval hit@3 between 21/24 and 22/24 with no
+code change at all. See
+[Reproducibility](#reproducibility-the-retrieval-baseline-moved-on-a-library-upgrade).
+
+## Contents
+
+| Section | |
+|---|---|
+| [The question](#the-question) | What is actually being asked |
+| [Design](#design) | The four arms and what each one isolates |
+| [What makes the comparison fair](#what-makes-the-comparison-fair) | Four decisions that would otherwise invalidate the result |
+| [Reproducibility](#reproducibility-the-retrieval-baseline-moved-on-a-library-upgrade) | A dependency bump that moved the baseline |
+| [Data quality](#data-quality) | How the generated training pairs were filtered |
+| [The ceiling](#how-many-answers-could-the-fine-tune-possibly-know) | What arm B could possibly have known |
+| [Pipeline](#pipeline) | Every command, v1 and v2 |
+| [Results — v1](#results--v1) | First run: the refusal collapse |
+| [Results — v2](#results--v2-fix-the-dataset-and-the-trade-becomes-visible) | Second run: refusals fixed, and what it cost |
+| [Which of these differences are real](#which-of-these-differences-are-real) | Significance for all eleven comparisons |
+| [What this does not show](#what-this-does-not-show) | The limits, stated plainly |
+
 ## The question
 
 A retrieval system looks a fact up at answer time. A fine-tune has to carry it in the weights.
@@ -171,6 +234,31 @@ corpus never leaves the machine and the data costs nothing. Training is LoRA ove
 on Metal via MLX: the usual peft/bitsandbytes QLoRA recipe needs CUDA kernels that do not exist
 for Apple Silicon, and MLX does the same job natively. No Colab, and no Meta licence gate,
 because `mlx-community` mirrors the weights ungated.
+
+## Repo layout
+
+```
+src/
+  fetch_model.sh      resumable download of the 4-bit base
+  extract.py          handbook PDF -> data/pages.jsonl, with numeric_share per page
+  page_context.py     the page-context hint the v2 generator uses
+  generate_qa.py      pages -> question/answer pairs (local Ollama, resumable)
+  make_refusals.py    out-of-scope refusal pairs, the v2 ingredient v1 proved was missing
+  filter_quality.py   stub / meta-question / circularity filters, with a report
+  decontaminate.py    drops training pairs that restate an eval question
+  build_dataset.py    -> MLX train/valid, split by PAGE not by pair
+  coverage_check.py   what arm B could possibly know: the ceiling
+  train_lora.py       LoRA over the 4-bit base
+  eval_arms.py        scores all four arms; owns the one prompt definition
+  compare_arms.py     per-question deltas and exact McNemar with verdicts
+
+data/     pages, QA pairs at each filter stage, refusals, MLX splits
+results/  arm scores, quality/contamination/coverage reports, training summaries, logs
+adapter*/ trained weights, gitignored and reproducible from src/
+```
+
+Adapters are deliberately not versioned. `train_lora.py` reproduces one in 23.5 minutes, and
+five of them is 400 MB of history for something a command regenerates.
 
 ## Results — v1
 

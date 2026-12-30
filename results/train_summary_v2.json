@@ -1,5 +1,5 @@
 {
-  "base": "/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit",
+  "base": "models/llama3-8b-4bit",
   "method": "LoRA over a 4-bit quantised base (QLoRA), MLX on Apple Silicon",
   "train_pairs": 683,
   "epochs": 1.0,

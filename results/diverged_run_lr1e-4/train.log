@@ -2,9 +2,9 @@ Loading pretrained model
 Loading datasets
 Training
 [34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
-[34m│[0m    [39mmodel        [0m   [1m/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/models/llama3-8b-4bit[0m               [34m│[0m
+[34m│[0m    [39mmodel        [0m   [1mmodels/llama3-8b-4bit[0m               [34m│[0m
 [34m│[0m    [39mtype         [0m   [1mlora · -1 layers · rank 8[0m                                                                         [34m│[0m
-[34m│[0m    [39mdataset      [0m   [1m/Users/ishaanbhalla/Developer/Projects/insaaf-finetune-vs-rag/data/mlx[0m                            [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata/mlx[0m                            [34m│[0m
 [34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-04[0m                                                                                 [34m│[0m
 [34m│[0m    [39mbatch · iters[0m   [1m4 · 399[0m                                                                                           [34m│[0m
 [34m│[0m    [39mmax seq      [0m   [1m1,024[0m                                                                                             [34m│[0m
