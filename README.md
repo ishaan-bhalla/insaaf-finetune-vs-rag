@@ -8,6 +8,10 @@ The corpus and the 30-question eval set come from **Insaaf Insight**, a B.Tech g
 University). This repo is a **solo follow-up experiment** built on that project's corpus and
 evaluation harness, kept separate so the attribution stays clean.
 
+[![Architecture diagram of ishaan-bhalla/insaaf-finetune-vs-rag](https://gitdiagram.com/ishaan-bhalla/insaaf-finetune-vs-rag/diagram.png)](https://gitdiagram.com/ishaan-bhalla/insaaf-finetune-vs-rag?utm_source=readme&utm_medium=picture)
+
+*Architecture diagram (GitDiagram; click to explore it interactively).*
+
 ## The answer, up front
 
 | Arm | Accuracy |
